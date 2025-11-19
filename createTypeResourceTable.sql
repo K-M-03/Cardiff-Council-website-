@@ -5,7 +5,7 @@ FOREIGN KEY (accessLevel) REFERENCES accessLevel(level)
 );
 INSERT INTO typeResource 
 (resource, accessLevel)
-VALUES
+VALUES --default
 ("Meeting", 1),
 ("Training",2),
 ("LessonPlan",2),
