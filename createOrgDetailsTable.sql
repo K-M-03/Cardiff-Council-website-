@@ -2,7 +2,6 @@ CREATE TABLE IF NOT EXISTS orgDetails (
   OrgID INTEGER PRIMARY KEY,
   Name TEXT NOT NULL,
   Cost TEXT NOT NULL,
-  Age TEXT NOT NULL,
   Link TEXT,
   Contact TEXT,
   County TEXT
