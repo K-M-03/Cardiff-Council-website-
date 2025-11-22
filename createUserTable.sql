@@ -4,5 +4,6 @@ Name TEXT NOT NULL,
 Passkey TEXT NOT NULL,
 Email TEXT UNIQUE NOT NULL,
 Phone TEXT UNIQUE NOT NULL,
-AccessLevel TEXT
+AccessLevel TEXT,
+FOREIGN KEY (AccessLevel) REFERENCES accessLevel(level)
 );
