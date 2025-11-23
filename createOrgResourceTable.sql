@@ -1,7 +1,6 @@
 CREATE TABLE IF NOT EXISTS orgResource (
-ProdID INTEGER,
-OrgID INTEGER,
+ProdID INTEGER NOT NULL,
 Resource TEXT NOT NULL,
-FOREIGN KEY (OrgID) REFERENCES orgDetails(OrgID),
-FOREIGN KEY (ProdID) REFERENCES orgProduct(ProdID)
+FOREIGN KEY (ProdID) REFERENCES orgProduct(ProdID),
+FOREIGN KEY (Resource) REFERENCES typeResource(resource)
 );
