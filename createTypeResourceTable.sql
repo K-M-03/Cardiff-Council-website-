@@ -7,7 +7,7 @@ INSERT INTO typeResource
 (resource, accessLevel)
 VALUES --default
 ("Training",2),
-("LessonPlan",2),
+("Lesson Plan",2),
 ("Workshop",1),
 ("Powerpoint", 2),
 ("Media",1),
