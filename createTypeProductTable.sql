@@ -7,10 +7,19 @@ VALUES --default
 ("Healthy Relationships"),
 ("Preventing VAWG"),
 ("Exploitation"),
-("Violence prevention"),
+("Violence Prevention"),
 ("Online safety"),
 ("Drugs and alcohol"),
 ("Prevent"),
-("Smoking and Vaping"),
-("Harmfull sexual behaviours");
+("Smoking and vaping"),
+("Harmful Sexual Behaviours"),
+("Child Sexual Abuse"),
+("Contextual Safeguarding"),
+("Harmful Sexual Behaviour"),
+("Knife Crime"),
+("Safeguarding"),
+("Trafficking"),
+("VAWDASV");
+
+
 
