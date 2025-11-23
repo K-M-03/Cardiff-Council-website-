@@ -7,8 +7,10 @@ INSERT INTO typeResource
 (resource, accessLevel)
 VALUES --default
 ("Training",2),
-("Lesson Plan",2),
-("Workshop",1),
+("Lesson plans",2),
+("Workshops",1),
 ("Powerpoint", 2),
 ("Media",1),
 ("Handouts",1);
+-- ID	Workshops	Powerpoint	Lesson plans	Media	Handouts
+

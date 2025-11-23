@@ -6,5 +6,6 @@ Cost INTEGER NOT NULL,
 ProductDescription TEXT NOT NULL,
 Age TEXT NOT NULL,
 Link TEXT,
-Contact TEXT
+Contact TEXT,
+Level TEXT
 );
