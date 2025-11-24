@@ -11,7 +11,7 @@ body {
 nav {
 background: rgb(11, 94, 109);
 padding: 0;
-box-shadow: 0 2px 10px rgba(0, 0, 0. 0.1);
+box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 position: sticky;
 top: 0;
 z-index: 1000;
@@ -57,7 +57,7 @@ z-index: 1000;
 
 .navbarlinks a:hover {
     background-color: rgba(255, 255, 255, 0.15);
-    transform: translateY(-2px)
+    transform: translateY(-2px);
 }
 
 .navbarlinks a.active {
