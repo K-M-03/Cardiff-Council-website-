@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+  <!--Links to the style css and java page-->
+<link rel="stylesheet" href="{{ url_for('static', filename='styler.css') }}">
+
+
+<!--Nav bar code pending-->
+
+
+
+<!--This is the header for my page-->
+  <header> 
+<h1>About Cardiff  </h1>
+    <p1>This is a website that gives students and organisations a platform to  </p1>
+
+  </header>
+
+  <meta charset="UTF-8">
+  <title>Contact Me</title>
+
+</head>
+
+<body>
+<div class = "row">
+
+  <!--The contact me section-->
+  <section class = "contact">
+  <h2>Contact Me</h2>
+
+  <!--This is the form for the contacts-->
+  <form id = "contactForm" onsubmit="return validateForm()">
+    <label for="firstname_and_surname">First name and Surname:</label>
+    <input type="text" id="firstname_and_surname" name="firstname_and_surname"><br><br>
+ 
+    <label for="email">Email Address:</label>
+    <input type="text" id="email" name="email"><br><br>
+
+     <label for="message">Enter Message:</label><br>
+    <textarea id="message" name ="message"rows= "4" cols= "30" placeholder="message...."></textarea><br><br>  <!--This makes the text area moveable-->
+        
+
+        <input type="submit" value="submit">
+    </form>
+  </section>
+
+  <div class = "divider"></div>
+
+<!--Did this to section off the FAQ from the form and made it interactive with the button functions-->
+<section class="faq">
+  <h2>FAQ</h2>
+
+  <button class="faq-question">How ?</button>
+  <div class="faq-answer">
+    <p>You can post a review by clicking on the movie of your choosing and navigating to the rating section.</p>
+  </div>
+
+  <button class="faq-question">How do?</button>
+  <div class="faq-answer">
+    <p>You can log back into your account and go to your profile and locate "my reviews", then once you find that select edit and delete.</p>
+  </div>
+
+  <button class="faq-question">How ?</button>
+  <div class="faq-answer">
+    <p>Do this by clicking on someone's review, and selecting the amount of stars you would like to give the user.</p>
+  </div>
+</section>
+
+
+<!--Link to the javascript file-->
+<script src="{{ url_for('static', filename='forms.js') }}"></script>
+
+<script src="forms.js"></script>
+</body>
+</html>
+
+
+<!--Got help from W3Schools-->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
