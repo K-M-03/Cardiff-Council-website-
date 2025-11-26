@@ -1,83 +1,142 @@
-// ==================== LOAD ORGANISATIONS FROM REST API ======================
+console.log("APP.JS LOADED!");
+alert("APP.JS LOADED!");
 
+/* ========= Spotlight + Modal + Filters + Dynamic Loading ======== */
+
+const HOVER_R = 180;
+
+// ---------------------- 1) CREATE SPOTLIGHT -----------------------
+function initSpotlight() {
+  document.querySelectorAll(".item").forEach((card) => {
+    const svg = card.querySelector("svg");
+    const circle = svg.querySelector("clipPath circle");
+    const pt = svg.createSVGPoint();
+
+    const setPos = (e) => {
+      pt.x = e.clientX;
+      pt.y = e.clientY;
+      const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+      circle.setAttribute("cx", p.x);
+      circle.setAttribute("cy", p.y);
+    };
+
+    card.addEventListener("pointerenter", (e) => {
+      setPos(e);
+      circle.setAttribute("r", HOVER_R);
+    });
+    card.addEventListener("pointermove", setPos);
+    card.addEventListener("pointerleave", () => circle.setAttribute("r", 0));
+
+    // Modal on image click
+    card.addEventListener("click", (evt) => {
+      if (evt.target.closest(".btn")) return;
+      const img = card.querySelector("image");
+      const src =
+        img.getAttribute("href") ||
+        img.getAttributeNS("http://www.w3.org/1999/xlink", "href");
+
+      const modal = document.getElementById("modal");
+      const modalImage = document.getElementById("modal-image");
+      modalImage.src = src;
+      modal.classList.add("active");
+    });
+  });
+}
+
+// ---------------------- 2) SIMPLE MODAL ---------------------------
+function initModal() {
+  const modal = document.getElementById("modal");
+  const close = document.getElementById("close-modal");
+
+  close.addEventListener("click", () => modal.classList.remove("active"));
+
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) modal.classList.remove("active");
+  });
+}
+
+// ---------------------- 3) LOAD CARDS FROM API --------------------
 document.addEventListener("DOMContentLoaded", function () {
+  fetch("/orgs")
+    .then((response) => response.json())
+    .then((data) => {
+      const grid = document.getElementById("grid");
+      grid.innerHTML = "";
 
-    // Fetch organisations from Flask API
-    fetch("/orgs")
-        .then(response => response.json())
-        .then(data => {
-            const grid = document.getElementById("grid");
-            grid.innerHTML = ""; // Clear existing cards
+      data.forEach((o, index) => {
+        const html = `
+            <div class="item" data-category="${o.ProductType}">
+              <svg viewBox="0 0 300 375" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <clipPath id="clip-${index}">
+                    <circle cx="150" cy="187.5" r="0"></circle>
+                  </clipPath>
+                </defs>
+                <text class="svg-text" x="50%" y="50%" dy=".3em">
+                  ${o.OrgName}
+                </text>
+                <g clip-path="url(#clip-${index})">
+<image href="https://via.placeholder.com/300"
+       width="100%" height="100%" preserveAspectRatio="xMidYMid slice"></image>
 
-            // Loop through each org and create a card
-            data.forEach(function (o) {
+                  <text class="svg-masked-text" x="50%" y="50%" dy=".3em">
+                    ${o.OrgName}
+                  </text>
+                </g>
+              </svg>
 
-                const html = `
-                    <div class="item" data-category="${o.ProductType}">
-                        <img class="card-img" src="${o.Image || 'https://via.placeholder.com/300'}" alt="Organisation Image">
+              <div class="desc">
+                <div class="ttl">${o.OrgName}</div>
+                <div class="copy">${o.ProductDescription}</div>
 
-                        <div class="desc">
-                            <div class="ttl">${o.OrgName}</div>
-                            <div class="copy">${o.ProductDescription}</div>
+                <div class="meta">
+                  <span class="chip">Cost: ${o.Cost}</span>
+                  <span class="chip">Age: ${o.Age}</span>
+                </div>
 
-                            <div class="meta">
-                                <span class="chip">Cost: ${o.Cost}</span>
-                                <span class="chip">Age: ${o.Age}</span>
-                            </div>
+                <div class="actions">
+                  <button class="btn">Learn more</button>
+                  <button class="btn ghost">Pin Search</button>
+                </div>
+              </div>
+            </div>
+          `;
 
-                            <div class="actions">
-                                <button class="btn learn-more-btn" onclick="window.location='/org/${o.ProdID}'">Learn more</button>
-                                <button class="btn ghost">Pin Search</button>
-                            </div>
-                        </div>
-                    </div>
-                `;
+        grid.insertAdjacentHTML("beforeend", html);
+      });
 
-                // Insert card into the grid
-                grid.insertAdjacentHTML("beforeend", html);
-            });
-
-            // Enable filters now that cards exist
-            initFilters();
-        })
-        .catch(err => {
-            console.error("Error loading organisations:", err);
-        });
+      initSpotlight();
+      initFilters();
+      initModal();
+    })
+    .catch((err) => console.error("Error loading organisations:", err));
 });
 
-
-// ==================== FILTER SYSTEM ======================
-
+// ---------------------- 4) FILTER SYSTEM --------------------------
 function initFilters() {
-    const filterButtons = document.querySelectorAll(".filter");
+  const filterButtons = document.querySelectorAll(".filter");
+
+  function applyFilter(filter) {
     const cards = document.querySelectorAll(".item");
-    const countEl = document.getElementById("filter-count");
+    let shown = 0;
 
-    function applyFilter(filter) {
-        let shown = 0;
-
-        cards.forEach(card => {
-            const match = (filter === "all" || card.dataset.category === filter);
-            card.style.display = match ? "block" : "none";
-            if (match) shown++;
-        });
-
-        // Show "X of Y" text
-        countEl.textContent = `${shown} of ${cards.length}`;
-    }
-
-    filterButtons.forEach(btn => {
-        btn.addEventListener("click", () => {
-
-            // Update selected filter button style
-            filterButtons.forEach(b => b.classList.remove("is-active"));
-            btn.classList.add("is-active");
-
-            // Apply the filter
-            applyFilter(btn.dataset.filter);
-        });
+    cards.forEach((card) => {
+      const match = filter === "all" || card.dataset.category === filter;
+      card.style.display = match ? "block" : "none";
+      if (match) shown++;
     });
 
-    // Default filter: "all"
-    applyFilter("all");
+    document.getElementById("filter-count").textContent =
+      `${shown} shown`;
+  }
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      filterButtons.forEach((b) => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      applyFilter(btn.dataset.filter);
+    });
+  });
+
+  applyFilter("all");
 }
