@@ -95,9 +95,10 @@ document.addEventListener("DOMContentLoaded", function () {
                 </div>
 
                 <div class="actions">
-                  <button class="btn">Learn more</button>
-                  <button class="btn ghost">Pin Search</button>
-                </div>
+  <a href="${o.Link}" target="_blank" class="btn">Learn more</a>
+  <button class="btn ghost">Pin Search</button>
+</div>
+
               </div>
             </div>
           `;
