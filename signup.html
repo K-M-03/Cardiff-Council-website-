@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang = "en">
+    <head>
+        <meta charset = "UTF-8">
+        <meta name = "viewport" content = "width=device-width, initial-scale=1.0">
+        <link href = "bootstrap.min.css" rel = "stylesheet">
+        <link href = "signupStyle.css" rel = "stylesheet">
+    </head>
+    <body>
+        <div class = "container">
+            <h2> Create Account</h2>
+            <form>
+                <div class="inputGroup">
+                    <div>
+                        <label>Full Name</label>
+                        <input type="text" placeholder = "Enter your full name" required/>
+                    </div>
+                    <div>
+                        <label>Email</label>
+                        <input type="email" placeholder = "Enter your email" required/>
+                    </div>
+                    <div>
+                        <label>Password</label>
+                        <input type = "password" placeholder = "Create a password" required minlength = "6"/>
+                    </div>
+                    <div>
+                        <label>Phone Number</label>
+                        <input type="number" placeholder = "Enter your phone number">
+                    </div>
+                </div>
+                <button type = "submit">Sign Up</button>
+                <div class = "loginLink">
+                    Already have an account? <a href = "#">Login</a>
+                </div>
+            </form>
+        </div>
+    </body>
+</html>
