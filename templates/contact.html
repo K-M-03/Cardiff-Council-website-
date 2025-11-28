@@ -16,21 +16,15 @@
 
 <!--this is the header section-->
 <div class="container text-center mb-4">
-  <h1>About Cardiff</h1>
-  <p>This website gives students and organisations a platform to communicate.</p>
+  <h1>About Cardiff Council</h1>
+  <p>This website gives students and organisations a platform to communicate and access recources for their needs. Students can easily, and quickly search and filter resources depending on their requirements, this is made possible by the simplicity of the website. They are also able to view the organisations websites by clicking the links provided with the organisation. </p>
 </div>
 
 <!--this is the main layout using bootstrap rows-->
 <div class="container">
   <div class="row">
 
-    <!--this is the about us section on the left-->
-    <div class="col-md-4">
-      <h2>About Us</h2>
-      <p>
-        This is a platform that allows students and organisations access to various resources such as .
-      </p>
-    </div>
+ 
 
     <!--this is the contact form and i used mt-auto to push it to the bottom-->
     <div class="col-md-4 d-flex">
@@ -41,9 +35,11 @@
         <!--this is the form for users to contact me-->
 
         <!--this will show the error messages instead of using alert-->
-        <p id="errorBox" style="color:rgb(38, 138, 166); font-weight:bold;"></p>
+        <p id="errorBox" style="color: rgb(38, 138, 166); font-weight: bold;"></p>
 
-        <form id="contactForm" onsubmit="validateForm(event)">
+
+        <form id="contactForm" method="POST" action="/" onsubmit="return validateForm()">
+
 
           <!--name input-->
           <label for="firstname_and_surname">First name and Surname:</label>
@@ -76,15 +72,22 @@
       <h2>FAQ</h2>
 
       <!--faq items like from w3schools-->
-      <button class="faq-question btn w-100 text-start mb-1">How can you access an organisation's website ?</button>
+      <button class="faq-question btn w-100 text-start mb-1">How to access an organisation's website?</button>
       <div class="faq-answer border-start ps-2 mb-3">
-        <p>You can do this by clicking the link on the website's card.</p>
+        <p>You can do this by clicking the "Learn more" button next to the organisation/resource</p>
       </div>
 
-      <button class="faq-question btn w-100 text-start mb-1">How can I rate a review of an organisation?</button>
+      <button class="faq-question btn w-100 text-start mb-1">How to access my saved organisations?</button>
       <div class="faq-answer border-start ps-2 mb-3">
-        <p>You can do this by navigating to the review section and giving the reviews stars based on how helpful you find it.</p>
+        <p>You can do this by logging/signing in to your account.</p>
       </div>
+
+      <button class="faq-question btn w-100 text-start mb-1">How to rate a review?</button>
+      <div class="faq-answer border-start ps-2 mb-3">
+        <p>You can do this by logging/signing in to your account and giving the review a rating from 1 to 5 stars based on their usefulness.</p>
+      </div>
+
+
 
     </div>
 
