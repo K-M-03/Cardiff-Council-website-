@@ -1,0 +1,37 @@
+/*reset for everything*/
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/*page background*/
+body {
+  background-color: white;
+  padding: 20px;
+}
+
+/*faq questions styling*/
+.faq-question {
+  background-color: transparent; /*makes them plain*/
+  border: 1px solid #ddd;
+  padding: 10px;
+  cursor: pointer;
+}
+
+/*hover effect so users know its clickable*/
+.faq-question:hover {
+  background-color: #f1f1f1;
+}
+
+/*faq answers hidden until clicked*/
+.faq-answer {
+  display: none;
+  margin-top: 5px;
+}
+
+/*hover effect for the submit button*/
+input[type="submit"]:hover {
+  background-color: rgb(71, 163, 203);
+  color: white;
+  transition: 0.3s;
+}

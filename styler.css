@@ -69,6 +69,7 @@ input[type="submit"] {
 .faq-item h3 {
   margin-bottom: 5px;
 }
+
 /*the message box*/
 #message {
   margin-top: 10px;
@@ -82,11 +83,12 @@ body {
 
 /* Make the submit button change color when hovered over */
 input[type="submit"]:hover {
-  background-color: darkblue;   
+  background-color: rgb(71, 163, 203);   
   color: white;                 
-  box-shadow: 0 0 10px darkblue; 
+  box-shadow: 0 0 10px rgb(71, 163, 203); 
   transition: 0.3s;             
 }
+
 
 /* FAQ styling */
 .faq-question {
@@ -113,7 +115,23 @@ input[type="submit"]:hover {
 
 
 
+.center {
+  display: flex;
+  justify-content: center ;
+  align-items: center;
+}
 
+.row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 70px;
+}
+
+.center {
+  display: flex;
+
+}
 
 
 

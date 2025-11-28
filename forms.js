@@ -6,13 +6,13 @@ function validateForm() {
   let email = document.getElementById("email").value;
   let message = document.getElementById("message").value;
 
-  /*This code checks for any empty fields to which an error will be shown*/
+  /*This code checks for any empty fields to which errors will be shown*/
   if (name == "" || email == "" || message == "") {
     alert("Error: Please fill in all fields.");      /*Windows message*/
     return false;
   }
 
-  /*This code checks if the email has the @ */
+  /*This code verifies the email for the "@" */
   if (email.indexOf("@") == -1 || email.indexOf(".") == -1) {
     alert("Error: Please enter a valid email address.");
     return false;
@@ -22,8 +22,7 @@ function validateForm() {
   return true;
 }
 
-
-/* FAQ dropdown feature with some help from W3Schools*/
+/* FAQ dropdown codes with some help from W3Schools*/
 let faqButtons = document.getElementsByClassName("faq-question");
 
 for (let i = 0; i < faqButtons.length; i++) {
@@ -37,6 +36,7 @@ for (let i = 0; i < faqButtons.length; i++) {
       answer.style.display = "block";
     }
   });
+
 }
 
 

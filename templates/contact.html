@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+  <meta charset="UTF-8">
+  <title>Contact Page</title>
+
+  <!--this link is for bootstrap from w3schools-->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+  <!--this links to my css file-->
+  <link rel="stylesheet" href="{{ url_for('static', filename='styler.css') }}">
+</head>
+
+<body>
+
+<!--this is the header section-->
+<div class="container text-center mb-4">
+  <h1>About Cardiff</h1>
+  <p>This website gives students and organisations a platform to communicate.</p>
+</div>
+
+<!--this is the main layout using bootstrap rows-->
+<div class="container">
+  <div class="row">
+
+    <!--this is the about us section on the left-->
+    <div class="col-md-4">
+      <h2>About Us</h2>
+      <p>
+        This is a platform that allows students and organisations access to various resources such as .
+      </p>
+    </div>
+
+    <!--this is the contact form and i used mt-auto to push it to the bottom-->
+    <div class="col-md-4 d-flex">
+      <div class="w-100 mt-auto">
+
+        <h2>Contact Me</h2>
+
+        <!--this is the form for users to contact me-->
+
+        <!--this will show the error messages instead of using alert-->
+        <p id="errorBox" style="color:rgb(38, 138, 166); font-weight:bold;"></p>
+
+        <form id="contactForm" onsubmit="validateForm(event)">
+
+          <!--name input-->
+          <label for="firstname_and_surname">First name and Surname:</label>
+          <input type="text" class="form-control" id="firstname_and_surname" name="firstname_and_surname">
+
+          <br>
+
+          <!--email input-->
+          <label for="email">Email Address:</label>
+          <input type="text" class="form-control" id="email" name="email">
+
+          <br>
+
+          <!--message box-->
+          <label for="message">Enter Message:</label>
+          <textarea id="message" class="form-control" name="message" rows="4"></textarea>
+
+          <br>
+
+          <!--submit button-->
+          <input type="submit" class="btn btn-outline-primary w-100" value="Submit">
+
+        </form>
+
+      </div>
+    </div>
+
+    <!--this is the faq section on the right-->
+    <div class="col-md-4">
+      <h2>FAQ</h2>
+
+      <!--faq items like from w3schools-->
+      <button class="faq-question btn w-100 text-start mb-1">How can you access an organisation's website ?</button>
+      <div class="faq-answer border-start ps-2 mb-3">
+        <p>You can do this by clicking the link on the website's card.</p>
+      </div>
+
+      <button class="faq-question btn w-100 text-start mb-1">How can I rate a review of an organisation?</button>
+      <div class="faq-answer border-start ps-2 mb-3">
+        <p>You can do this by navigating to the review section and giving the reviews stars based on how helpful you find it.</p>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<!--this links to my javascript file-->
+<script src="{{ url_for('static', filename='forms.js') }}"></script>
+
+</body>
+</html>
