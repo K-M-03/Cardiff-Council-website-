@@ -7,6 +7,7 @@
 </head>
 <body class="p-4">
 <h1>Resource Data</h1>
+
 <!-- setting up labels for user inputs -->
 <div class="mb-3">
     <label>Organisation Name: <input type="text" id="orgName" class="form-control"></label>
@@ -68,6 +69,7 @@
 </div>
 <!-- button to submit the new resource added to the table -->
 <button id="submitResource" class="btn btn-primary">Add Resource</button>
+
 <hr>
 <div class="mb-3">
     <input type="text" id="search" placeholder="Search by organisation" class="form-control">
@@ -84,3 +86,7 @@
     </thead>
     <tbody id="results"></tbody>
 </table>
+<!-- import javascript file -->
+<script src="{{ url_for('static', filename='resources.js') }}"></script>
+</body>
+</html>
