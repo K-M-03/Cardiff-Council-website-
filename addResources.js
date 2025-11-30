@@ -51,3 +51,9 @@ function renderTable(rows) {
         table.appendChild(tr);
     });
 }
+// Set up buttons
+document.getElementById("submitResource").addEventListener("click", addResource);
+document.getElementById("search").addEventListener("input", searchResources);
+
+// Load initial data
+searchResources();
