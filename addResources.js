@@ -24,3 +24,30 @@ async function addResource() {
         console.error(err);
     }
 }
+// Search Resources
+async function searchResources() {
+    const q = document.getElementById("search").value;
+    try {
+        const res = await fetch(`/api/resource/search?q=${q}`);
+        const rows = await res.json();
+        renderTable(rows);
+    } catch (err) {
+        console.error("Search returned invalid data:", err);
+    }
+}
+
+function renderTable(rows) {
+    const table = document.getElementById("results");
+    table.innerHTML = "";
+
+    rows.forEach(r => {
+        let tr = document.createElement("tr");
+        tr.innerHTML = `
+            <td>${r.id}</td>
+            <td>${r.orgName}</td>
+            <td>${r.productType}</td>
+            <td><button class="btn btn-danger btn-sm" onclick="deleteResource(${r.id})">Delete</button></td>
+        `;
+        table.appendChild(tr);
+    });
+}
