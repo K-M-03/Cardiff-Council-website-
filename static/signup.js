@@ -41,6 +41,13 @@ document.querySelector('form').addEventListener('submit', function(e) {
         alert('Please enter a valid phone number (at least 10 digits).');
         return;
     }
+
+    const userData = {
+        fullName : fullName,
+        email : email,
+        password : password,
+        phone: phone
+    };
     
     // Success
     alert('Account created successfully!');
