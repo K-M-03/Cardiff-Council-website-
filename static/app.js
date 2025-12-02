@@ -1,5 +1,4 @@
-console.log("APP.JS LOADED!");
-alert("APP.JS LOADED!");
+
 
 /* ========= Spotlight + Modal + Filters + Dynamic Loading ======== */
 
@@ -106,7 +105,7 @@ document.addEventListener("DOMContentLoaded", function () {
         grid.insertAdjacentHTML("beforeend", html);
       });
 
-      initSpotlight();
+
       initFilters();
       initModal();
     })
