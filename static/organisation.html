@@ -25,19 +25,43 @@
 
 
   <!-- Static Filters -->
-  <nav class="filters" id="filters" aria-label="Filter products">
-    <button class="filter is-active" data-filter="all" aria-pressed="true">
-      All
-    </button>
+<nav class="filters" aria-label="Filter products">
 
-      <button class="filter" data-filter="Healthy Relationships">Healthy Relationships</button>
-    <button class="filter" data-filter="Audio" aria-pressed="false">
-      Cost
-    </button>
-    <button class="filter" data-filter="Preventing VAWG">Preventing VAWG</button>
-    <button class="filter" data-filter="Digital Safety">Digital Safety</button>
-    <span id="filter-count" class="filter-count"></span>
-  </nav>
+  <div class="dropdown">
+    <button class="dropbtn" id="dropdownLabel">Organisations</button>
+
+    <div class="dropdown-content">
+
+      <label class="filter-check">
+        <input type="checkbox" class="filter-box" value="Healthy Relationships">
+        Healthy Relationships
+      </label>
+
+      <label class="filter-check">
+        <input type="checkbox" class="filter-box" value="Cost">
+        Cost
+      </label>
+
+      <label class="filter-check">
+        <input type="checkbox" class="filter-box" value="Preventing VAWG">
+        Preventing VAWG
+      </label>
+
+      <label class="filter-check">
+        <input type="checkbox" class="filter-box" value="Digital Safety">
+        Digital Safety
+      </label>
+
+      <button id="clearFilters" class="btn btn-sm btn-secondary mt-2">Clear All</button>
+
+    </div>
+  </div>
+
+  <span id="filter-count" class="filter-count"></span>
+
+</nav>
+
+
 
   <main>
            <div class="items" id="grid"></div>

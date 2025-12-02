@@ -114,29 +114,72 @@ document.addEventListener("DOMContentLoaded", function () {
 
 // ---------------------- 4) FILTER SYSTEM --------------------------
 function initFilters() {
-  const filterButtons = document.querySelectorAll(".filter");
+    const checkboxes = document.querySelectorAll(".filter-box");
+    const dropdownLabel = document.getElementById("dropdownLabel");
+    const clearBtn = document.getElementById("clearFilters");
 
-  function applyFilter(filter) {
-    const cards = document.querySelectorAll(".item");
-    let shown = 0;
+    function updateLabel() {
+        const selected = [...checkboxes]
+            .filter(cb => cb.checked)
+            .map(cb => cb.value);
 
-    cards.forEach((card) => {
-      const match = filter === "all" || card.dataset.category === filter;
-      card.style.display = match ? "block" : "none";
-      if (match) shown++;
+        if (selected.length === 0) {
+            dropdownLabel.textContent = "Organisations";
+        } else if (selected.length === 1) {
+            dropdownLabel.textContent = selected[0];
+        } else {
+            dropdownLabel.textContent = `${selected.length} filters selected`;
+        }
+    }
+
+    function applyFilter() {
+        const selected = [...checkboxes]
+            .filter(cb => cb.checked)
+            .map(cb => cb.value);
+
+        const cards = document.querySelectorAll(".item");
+
+        cards.forEach(card => {
+            const cat = card.dataset.category;
+
+            // no filters → show all
+            if (selected.length === 0) {
+                card.style.display = "block";
+                return;
+            }
+
+            // match ANY selected category
+            if (selected.includes(cat)) {
+                card.style.display = "block";
+            } else {
+                card.style.display = "none";
+            }
+        });
+
+        // update count
+        const shown = [...document.querySelectorAll(".item")]
+            .filter(c => c.style.display !== "none").length;
+
+        document.getElementById("filter-count").textContent = `${shown} shown`;
+    }
+
+    // When user checks/unchecks a box
+    checkboxes.forEach(cb => {
+        cb.addEventListener("change", () => {
+            updateLabel();
+            applyFilter();
+        });
     });
 
-    document.getElementById("filter-count").textContent =
-      `${shown} shown`;
-  }
-
-  filterButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      filterButtons.forEach((b) => b.classList.remove("is-active"));
-      btn.classList.add("is-active");
-      applyFilter(btn.dataset.filter);
+    // Clear all filters
+    clearBtn.addEventListener("click", () => {
+        checkboxes.forEach(cb => cb.checked = false);
+        updateLabel();
+        applyFilter();
     });
-  });
 
-  applyFilter("all");
+    // Initial load
+    updateLabel();
+    applyFilter();
 }
+
