@@ -1,6 +1,0 @@
-CREATE TABLE IF NOT EXISTS reviews (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    orgName TEXT NOT NULL,
-    orgRating INTEGER NOT NULL,
-    orgReview TEXT NOT NULL
-);
