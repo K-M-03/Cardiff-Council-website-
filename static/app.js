@@ -114,56 +114,111 @@ document.addEventListener("DOMContentLoaded", function () {
 
 // ---------------------- 4) FILTER SYSTEM --------------------------
 function initFilters() {
-    const checkboxes = document.querySelectorAll(".filter-box");
-    const dropdownLabel = document.getElementById("dropdownLabel");
-    const clearBtn = document.getElementById("clearFilters");
+  const filterButtons = document.querySelectorAll(".filter");
+  const dropdownLabel = document.getElementById("dropdownLabel");
+
+  function applyFilter(filter) {
+    const cards = document.querySelectorAll(".item");
+    let shown = 0;
+
+    cards.forEach((card) => {
+      const match = filter === "all" || card.dataset.category === filter;
+      card.style.display = match ? "block" : "none";
+      if (match) shown++;
+    });
+
+    document.getElementById("filter-count").textContent = `${shown} shown`;
+  }
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      // Set active button
+      filterButtons.forEach((b) => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+
+      // Change dropdown text to the selected option
+      dropdownLabel.textContent = btn.textContent;
+
+      // Apply filter
+      applyFilter(btn.dataset.filter);
+    });
+  });
+
+  applyFilter("all");
+}
+// ---------------------- 4) MULTI-SELECT FILTERS --------------------------
+
+function loadCostFilters() {
+    fetch("/cost-options")
+        .then(res => res.json())
+        .then(costs => {
+            const container = document.getElementById("costOptions");
+            container.innerHTML = "";
+
+            costs.forEach(cost => {
+                const cleanValue = cost.trim();
+
+                const html = `
+                    <label class="filter-check">
+                        <input type="checkbox" class="filter-cost" value="${cleanValue}">
+                        ${cleanValue}
+                    </label>
+                `;
+
+                container.insertAdjacentHTML("afterbegin", html);
+            });
+
+            // Add the Clear button after checkboxes
+            container.insertAdjacentHTML("beforeend", `
+                <button id="clearCost" class="btn btn-sm btn-secondary mt-2">Clear All</button>
+            `);
+
+            initCostFiltering(); // Activate filtering after creating checkboxes
+        });
+}
+
+
+function initCostFiltering() {
+    const checkboxes = document.querySelectorAll(".filter-cost");
+    const dropdownLabel = document.getElementById("costDropdownLabel");
+    const clearBtn = document.getElementById("clearCost");
 
     function updateLabel() {
         const selected = [...checkboxes]
             .filter(cb => cb.checked)
             .map(cb => cb.value);
 
-        if (selected.length === 0) {
-            dropdownLabel.textContent = "Organisations";
-        } else if (selected.length === 1) {
-            dropdownLabel.textContent = selected[0];
-        } else {
-            dropdownLabel.textContent = `${selected.length} filters selected`;
-        }
+        if (selected.length === 0) dropdownLabel.textContent = "Cost";
+        else if (selected.length === 1) dropdownLabel.textContent = selected[0];
+        else dropdownLabel.textContent = `${selected.length} filters`;
     }
 
     function applyFilter() {
         const selected = [...checkboxes]
             .filter(cb => cb.checked)
-            .map(cb => cb.value);
+            .map(cb => cb.value.toLowerCase());
 
         const cards = document.querySelectorAll(".item");
 
         cards.forEach(card => {
-            const cat = card.dataset.category;
+            const cost = (card.querySelector(".chip").textContent || "").toLowerCase();
 
-            // no filters → show all
             if (selected.length === 0) {
-                card.style.display = "block";
-                return;
-            }
-
-            // match ANY selected category
-            if (selected.includes(cat)) {
-                card.style.display = "block";
+                card.style.display = "block"; // No filters → show all
             } else {
-                card.style.display = "none";
+                // Show card if ANY selected cost matches the card's cost text
+                const matches = selected.some(sel => cost.includes(sel));
+                card.style.display = matches ? "block" : "none";
             }
         });
 
-        // update count
+        // Update count
         const shown = [...document.querySelectorAll(".item")]
             .filter(c => c.style.display !== "none").length;
-
         document.getElementById("filter-count").textContent = `${shown} shown`;
     }
 
-    // When user checks/unchecks a box
+    // Event listeners
     checkboxes.forEach(cb => {
         cb.addEventListener("change", () => {
             updateLabel();
@@ -171,15 +226,17 @@ function initFilters() {
         });
     });
 
-    // Clear all filters
     clearBtn.addEventListener("click", () => {
         checkboxes.forEach(cb => cb.checked = false);
         updateLabel();
         applyFilter();
     });
 
-    // Initial load
     updateLabel();
     applyFilter();
 }
+
+// Load filters after page loads
+document.addEventListener("DOMContentLoaded", loadCostFilters);
+
 
