@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset = "UTF-8">
+        <meta name = "viewport" content = "width=device-width, initial-scale=1.0">
+        <title>SAFE</title>
+        <link rel="stylesheet" href="{{url_for('static', filename='navbarstyle.css') }}">
+    </head>
+    <body>
+        <nav>
+            <div class = "navbarcontainer">
+                <div class = "logo">
+                    <img src = "{{url_for('static', filename='logo.jpeg')}}" alt= "SAFE logo">
+                </div>
+                <ul class = "navbarlinks" id = "navbarlinks">
+                    <li><a href = "#Home">Home</a></li>
+                    <li><a href = "#resources">Resources</a></li>
+                    <li><a href = "#reviews">Reviews</a></li>
+                    <li><a href = "organisations">Organisations</a></li>
+                    <li><a href = "#about">Contact</a></li>
+                </ul>
+                <button class = "mobileMenu" id = "mobileMenu">
+                    ☰
+                </button>
+            </div>
+        </nav>
+        <script src = "{{url_for('static', filename = 'navbar.js')}}"></script>
+    </body>
+</html>
