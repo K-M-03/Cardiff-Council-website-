@@ -27,35 +27,13 @@
   <!-- Static Filters -->
 <nav class="filters" aria-label="Filter products">
 
-  <div class="dropdown">
-    <button class="dropbtn" id="dropdownLabel">Organisations</button>
-
-    <div class="dropdown-content">
-
-      <label class="filter-check">
-        <input type="checkbox" class="filter-box" value="Healthy Relationships">
-        Healthy Relationships
-      </label>
-
-      <label class="filter-check">
-        <input type="checkbox" class="filter-box" value="Cost">
-        Cost
-      </label>
-
-      <label class="filter-check">
-        <input type="checkbox" class="filter-box" value="Preventing VAWG">
-        Preventing VAWG
-      </label>
-
-      <label class="filter-check">
-        <input type="checkbox" class="filter-box" value="Digital Safety">
-        Digital Safety
-      </label>
-
-      <button id="clearFilters" class="btn btn-sm btn-secondary mt-2">Clear All</button>
-
+<div class="dropdown">
+    <button class="dropbtn" id="orgDropdownLabel">Organisations</button>
+    <div class="dropdown-content" id="orgOptions">
+        <!-- JS will insert checkboxes here -->
     </div>
-  </div>
+</div>
+
  <div class="dropdown">
   <button class="dropbtn" id="costDropdownLabel">Cost</button>
   <div class="dropdown-content" id="costOptions">
@@ -63,6 +41,13 @@
       <button id="clearCost" class="btn btn-sm btn-secondary mt-2">Clear All</button>
   </div>
 </div>
+<div class="dropdown">
+  <button class="dropbtn" id="ageDropdownLabel">Age</button>
+  <div class="dropdown-content" id="ageOptions">
+      <button id="clearAge" class="btn btn-sm btn-secondary mt-2">Clear All</button>
+  </div>
+</div>
+
   <span id="filter-count" class="filter-count"></span>
 
 </nav>

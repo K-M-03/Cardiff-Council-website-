@@ -236,7 +236,180 @@ function initCostFiltering() {
     applyFilter();
 }
 
+
 // Load filters after page loads
 document.addEventListener("DOMContentLoaded", loadCostFilters);
+
+async function loadAgeFilters() {
+    const res = await fetch("/age-options");
+    const ageList = await res.json();
+
+    const container = document.getElementById("ageOptions");
+
+    container.innerHTML = "";
+
+    ageList.forEach(age => {
+        const html = `
+            <label class="filter-check">
+                <input type="checkbox" class="age-filter" value="${age}">
+                ${age}
+            </label>
+        `;
+        container.insertAdjacentHTML("beforeend", html);
+    });
+
+    container.insertAdjacentHTML("beforeend",
+        `<button id="clearAge" class="btn btn-sm btn-secondary mt-2">Clear All</button>`
+    );
+
+    initAgeFilterLogic();
+}
+async function loadOrgFilters() {
+    const res = await fetch("/org-options");
+    const list = await res.json();
+
+    const container = document.getElementById("orgOptions");
+    container.innerHTML = "";
+
+    list.forEach(type => {
+        const clean = type.trim();
+        const html = `
+            <label class="filter-check">
+                <input type="checkbox" class="org-filter" value="${clean}">
+                ${clean}
+            </label>
+        `;
+        container.insertAdjacentHTML("beforeend", html);
+    });
+
+    container.insertAdjacentHTML(
+        "beforeend",
+        `<button id="clearOrg" class="btn btn-sm btn-secondary mt-2">Clear All</button>`
+    );
+
+    initOrgFilterLogic();
+}
+
+// AGE FILTER SYSTEM
+function initAgeFilterLogic() {
+    const checkboxes = document.querySelectorAll(".age-filter");
+    const dropdownLabel = document.getElementById("ageDropdownLabel");
+    const clearBtn = document.getElementById("clearAge");
+
+    function updateLabel() {
+        const selected = [...checkboxes]
+            .filter(cb => cb.checked)
+            .map(cb => cb.value);
+
+        if (selected.length === 0) dropdownLabel.textContent = "Age";
+        else if (selected.length === 1) dropdownLabel.textContent = selected[0];
+        else dropdownLabel.textContent = `${selected.length} filters`;
+    }
+
+    function applyAgeFilter() {
+        const selected = [...checkboxes]
+            .filter(cb => cb.checked)
+            .map(cb => cb.value.toLowerCase());
+
+        const cards = document.querySelectorAll(".item");
+
+        cards.forEach(card => {
+            const ageChip = card.querySelector(".chip:nth-child(2)").textContent.toLowerCase();
+
+            if (selected.length === 0) {
+                card.style.display = "block";
+            } else {
+                const matches = selected.some(sel => ageChip.includes(sel));
+                card.style.display = matches ? "block" : "none";
+            }
+        });
+
+        const shown = [...document.querySelectorAll(".item")]
+            .filter(c => c.style.display !== "none").length;
+
+        document.getElementById("filter-count").textContent = `${shown} shown`;
+    }
+
+    checkboxes.forEach(cb => {
+        cb.addEventListener("change", () => {
+            updateLabel();
+            applyAgeFilter();
+        });
+    });
+
+    clearBtn.addEventListener("click", () => {
+        checkboxes.forEach(cb => cb.checked = false);
+        updateLabel();
+        applyAgeFilter();
+    });
+
+    updateLabel();
+    applyAgeFilter();
+}
+function initOrgFilterLogic() {
+    const checkboxes = document.querySelectorAll(".org-filter");
+    const label = document.getElementById("orgDropdownLabel");
+    const clearBtn = document.getElementById("clearOrg");
+
+    function updateLabel() {
+        const selected = [...checkboxes]
+            .filter(cb => cb.checked)
+            .map(cb => cb.value);
+
+        if (selected.length === 0) label.textContent = "Organisations";
+        else if (selected.length === 1) label.textContent = selected[0];
+        else label.textContent = `${selected.length} filters`;
+    }
+
+    function applyFilter() {
+        const selected = [...checkboxes]
+            .filter(cb => cb.checked)
+            .map(cb => cb.value);
+
+        const cards = document.querySelectorAll(".item");
+
+        cards.forEach(card => {
+            const category = card.dataset.category;
+
+            if (selected.length === 0) {
+                card.style.display = "block";
+            } else {
+                card.style.display = selected.includes(category)
+                    ? "block"
+                    : "none";
+            }
+        });
+
+        const shown = [...document.querySelectorAll(".item")]
+            .filter(c => c.style.display !== "none").length;
+
+        document.getElementById("filter-count").textContent = `${shown} shown`;
+    }
+
+    checkboxes.forEach(cb => {
+        cb.addEventListener("change", () => {
+            updateLabel();
+            applyFilter();
+        });
+    });
+
+    clearBtn.addEventListener("click", () => {
+        checkboxes.forEach(cb => cb.checked = false);
+        updateLabel();
+        applyFilter();
+    });
+
+    updateLabel();
+    applyFilter();
+}
+document.addEventListener("DOMContentLoaded", () => {
+    loadOrgFilters();
+    loadCostFilters();
+    loadAgeFilters();
+});
+
+
+// Load age filter options
+document.addEventListener("DOMContentLoaded", loadAgeFilters);
 
 
