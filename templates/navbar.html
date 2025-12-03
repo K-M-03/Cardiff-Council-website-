@@ -4,6 +4,7 @@
         <meta charset = "UTF-8">
         <meta name = "viewport" content = "width=device-width, initial-scale=1.0">
         <title>SAFE</title>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
         <link rel="stylesheet" href="{{url_for('static', filename='navbarstyle.css') }}">
     </head>
     <body>
@@ -13,12 +14,13 @@
                     <img src = "{{url_for('static', filename='logo.jpeg')}}" alt= "SAFE logo">
                 </div>
                 <ul class = "navbarlinks" id = "navbarlinks">
-                    <li><a href = "#Home">Home</a></li>
-                    <li><a href = "#resources">Resources</a></li>
-                    <li><a href = "#reviews">Reviews</a></li>
-                    <li><a href = "organisations">Organisations</a></li>
-                    <li><a href = "#about">Contact</a></li>
+                    <li><a href = "#Home"><i class="bi bi-house"></i> Home</a></li>
+                    <li><a href = "#resources"><i class = "bi bi-file-text"></i> Resources</a></li>
+                    <li><a href = "#reviews"><i class = "bi bi-star"></i> Reviews</a></li>
+                    <li><a href = "#organisations"><i class = "bi bi-people"></i> Organisations</a></li>
+                    <li><a href = "#about"><i class = "bi bi-telephone"></i> Contact</a></li>
                 </ul>
+                <a href = "signup.html" class = "loginLink"><i class = "bi bi-person"></i> Login</a>
                 <button class = "mobileMenu" id = "mobileMenu">
                     ☰
                 </button>
