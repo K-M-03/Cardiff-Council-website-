@@ -1,0 +1,40 @@
+/* adding style to main body of webpage */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f9f9f9;
+    text-align: center;
+    margin-top: 50px;
+}
+/* styling for main container on page */
+.container {
+    width: 400px;
+    margin: auto;
+    margin-top: 50px;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px #ccc;
+}
+/* header text colour */
+h2 {
+    color: #203f3a;
+}
+
+form {
+    margin-bottom: 25px;
+}
+/* style for input boxes and button */
+input, select, button {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+    padding: 10px; /*change size of boxes/labels */
+}
+/* style for displayed reviews (previous submissions) */
+.submission {
+    border-bottom: 1px ;
+    padding: 10px;
+    text-align: left;
+    background: rgb(11, 97, 109);
+    color:white
+}
