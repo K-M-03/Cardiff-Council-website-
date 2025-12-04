@@ -107,12 +107,61 @@ document.addEventListener("DOMContentLoaded", function () {
         grid.insertAdjacentHTML("beforeend", html);
       });
 
+document.addEventListener("DOMContentLoaded", function () {
+  fetch("/orgs")
+    .then((response) => response.json())
+    .then((data) => {
+      const grid = document.getElementById("grid");
+      grid.innerHTML = "";
+
+      data.forEach((o, index) => {
+        const html = `
+            <div class="item" data-id="${o.ProdID}" data-category="${o.ProductType}">
+                ...
+                <div class="actions">
+                    <a href="${o.Link}" target="_blank" class="btn">Learn more</a>
+                    <button class="btn ghost pin-btn">Pin Search</button>
+                </div>
+            </div>
+        `;
+        grid.insertAdjacentHTML("beforeend", html);
+      });
+
+      /* ⭐ STEP 7 GOES RIGHT HERE ⭐ */
+      document.querySelectorAll(".pin-btn").forEach(btn => {
+        btn.addEventListener("click", async (e) => {
+            const card = e.target.closest(".item");
+            const prodID = card.dataset.id;
+            const userID = localStorage.getItem("UserID");
+
+            if (!userID) {
+                alert("Please log in to save pins.");
+                return;
+            }
+
+            const res = await fetch("/pin", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ userID, prodID })
+            });
+
+            const data = await res.json();
+            alert(data.message);
+        });
+      });
 
       initFilters();
       initModal();
     })
     .catch((err) => console.error("Error loading organisations:", err));
 });
+
+      initFilters();
+      initModal();
+    })
+    .catch((err) => console.error("Error loading organisations:", err));
+});
+
 
 // ---------------------- 4) FILTER SYSTEM --------------------------
 function initFilters() {
