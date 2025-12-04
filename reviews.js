@@ -13,3 +13,24 @@ document.addEventListener('DOMContentLoaded', function() {
         const orgReview = document.getElementById("orgReview").value;
 
         console.log("Form data:", { orgName, orgRating, orgReview });
+
+        fetch("/add_review", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({ orgName, orgRating, orgReview })
+        })
+        .then(res => {
+            console.log("Response status:", res.status);
+            return res.json();
+        })
+        .then(data => {
+            console.log("Response data:", data);
+            alert(data.message || "Review submitted!");
+            displaySubmissions(orgName);
+            document.getElementById("resourceForm").reset();
+        })
+        .catch(error => {
+            console.error("Error submitting review:", error);
+            alert("Error submitting review: " + error);
+        });
+    });
