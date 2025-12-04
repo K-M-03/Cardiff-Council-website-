@@ -236,6 +236,9 @@ clipPath circle {
   padding: 4px 12px;
   cursor: pointer;
 }
+.item svg g rect {
+    fill: #0B616D !important;
+}
 
 /* ------------------------------
    MOBILE

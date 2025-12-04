@@ -5,42 +5,6 @@
 const HOVER_R = 180;
 
 // ---------------------- 1) CREATE SPOTLIGHT -----------------------
-function initSpotlight() {
-  document.querySelectorAll(".item").forEach((card) => {
-    const svg = card.querySelector("svg");
-    const circle = svg.querySelector("clipPath circle");
-    const pt = svg.createSVGPoint();
-
-    const setPos = (e) => {
-      pt.x = e.clientX;
-      pt.y = e.clientY;
-      const p = pt.matrixTransform(svg.getScreenCTM().inverse());
-      circle.setAttribute("cx", p.x);
-      circle.setAttribute("cy", p.y);
-    };
-
-    card.addEventListener("pointerenter", (e) => {
-      setPos(e);
-      circle.setAttribute("r", HOVER_R);
-    });
-    card.addEventListener("pointermove", setPos);
-    card.addEventListener("pointerleave", () => circle.setAttribute("r", 0));
-
-    // Modal on image click
-    card.addEventListener("click", (evt) => {
-      if (evt.target.closest(".btn")) return;
-      const img = card.querySelector("image");
-      const src =
-        img.getAttribute("href") ||
-        img.getAttributeNS("http://www.w3.org/1999/xlink", "href");
-
-      const modal = document.getElementById("modal");
-      const modalImage = document.getElementById("modal-image");
-      modalImage.src = src;
-      modal.classList.add("active");
-    });
-  });
-}
 
 // ---------------------- 2) SIMPLE MODAL ---------------------------
 function initModal() {
@@ -76,14 +40,12 @@ document.addEventListener("DOMContentLoaded", function () {
                 <text class="svg-text" x="50%" y="50%" dy=".3em">
                   ${o.OrgName}
                 </text>
-                <g clip-path="url(#clip-${index})">
-<image href="https://via.placeholder.com/300"
-       width="100%" height="100%" preserveAspectRatio="xMidYMid slice"></image>
+<g clip-path="url(#clip-${index})">
+    <rect width="100%" height="100%" fill="#0B616D"></rect>
+    <text class="svg-masked-text" x="50%" y="50%" dy=".3em">${o.OrgName}</text>
+</g>
 
-                  <text class="svg-masked-text" x="50%" y="50%" dy=".3em">
-                    ${o.OrgName}
-                  </text>
-                </g>
+
               </svg>
 
               <div class="desc">

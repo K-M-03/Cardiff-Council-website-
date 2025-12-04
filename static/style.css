@@ -24,7 +24,7 @@
 }
 
 .dropbtn {
-  background: #007bff;
+  background: #0B616D;
   color: white;
   border: none;
   padding: 10px 14px;
@@ -39,7 +39,7 @@
 
 /* Button that opens dropdown */
 .dropbtn {
-  background-color: #007BFF;
+  background-color: #0B616D;
   color: white;
   padding: 10px 16px;
   font-size: 16px;
@@ -136,14 +136,14 @@ h1 {
 }
 
 .filter.is-active {
-  background: #007bff;
+  background: #0B616D;
   color: white;
-  border-color: #007bff;
+  border-color: #0B616D;
 }
 
 .filter-count {
   margin-left: 12px;
-  color: #555;
+  color: #0B616D;
 }
 
 /* ------------------------------
@@ -317,6 +317,10 @@ clipPath circle {
   padding: 4px 12px;
   cursor: pointer;
 }
+.item svg g rect {
+    fill: #0B616D;
+}
+
 
 /* ------------------------------
    MOBILE
