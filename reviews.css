@@ -30,3 +30,11 @@ input, select, button {
     margin: 10px 0;
     padding: 10px; /*change size of boxes/labels */
 }
+/* style for displayed reviews (previous submissions) */
+.submission {
+    border-bottom: 1px ;
+    padding: 10px;
+    text-align: left;
+    background: rgb(11, 97, 109);
+    color:white
+}
