@@ -67,3 +67,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 console.error("Error fetching reviews:", error);
             });
     }
+    document.getElementById("orgName").addEventListener("change", function() {
+        console.log("Organization selected:", this.value);
+        if (this.value) {
+            displaySubmissions(this.value);
+        }
+    });
+});
