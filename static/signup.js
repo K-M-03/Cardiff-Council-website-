@@ -12,7 +12,7 @@ function validatePhone(phone) {
 }
 
 // Handle form submission
-document.querySelector('form').addEventListener('submit', function(e) {
+document.querySelector('form').addEventListener('submit', async function(e) {
     e.preventDefault();
     
     // Get form values
@@ -48,18 +48,26 @@ document.querySelector('form').addEventListener('submit', function(e) {
         password : password,
         phone: phone
     };
-    
-    // Success
-    alert('Account created successfully!');
-    
-    // Log the data (for demonstration)
-    console.log('Sign Up Data:', {
-        fullName: fullName,
-        email: email,
-        password: password,
-        phone: phone
-    });
-    
-    // Reset form
-    this.reset();
+
+    try {
+        const response = await fetch ('/signup', {
+            method: 'POST',
+            headers: {
+                'Content-Type' : 'application/json',
+            },
+            body: JSON.stringify(userData)
+        });
+
+        const result = await response.json();
+        if (result.success) {
+            alert(result.message);
+            console.log("User ID:", result.userId)
+            document.querySelector('form').reset();
+        } else {
+            alert(result.message);
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert('An error occurred. Please try again.');
+    }
 });
