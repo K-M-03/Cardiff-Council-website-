@@ -1,93 +1,127 @@
 <!DOCTYPE html>
-<html>
-<head>
-    <title>Resource Management</title>
-    <!-- bootstrap for styling -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-</head>
+<html lang="en">
 <body class="p-4">
-<h1>Resource Data</h1>
+<iframe src="/navbar" style="width: 100%; border: none; height: 80px;"></iframe>
+<h2 class="section-title mb-4" >Resource Data</h2>
+<head>
+    <!-- importing styling (bootstrap & CSS) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='resources.css') }}">
+</head>
+<div class="container">
+    <div class="row">
+        <!-- Left Column of input labels -->
+        <div class="col-md-6">
+            <div class="mb-3">
+                <!-- organisation name input -->
+                <label class="form-label">Organisation Name:</label>
+                <input type="text" id="orgName" class="form-control">
+            </div>
 
-<!-- setting up labels for user inputs -->
-<div class="mb-3">
-    <label>Organisation Name: <input type="text" id="orgName" class="form-control"></label>
+            <div class="mb-3">
+                <!-- product type input (dropdown menu to choose from) -->
+                <label class="form-label">Product Type:</label>
+                <select id="productType" class="form-control">
+                    <option>Healthy Relationships</option>
+                    <option>Preventing VAWG</option>
+                    <option>Exploitation</option>
+                    <option>Violence Prevention</option>
+                    <option>Online safety</option>
+                    <option>Drugs and alcohol</option>
+                    <option>Prevent</option>
+                    <option>Smoking and vaping</option>
+                    <option>Harmful Sexual Behaviours</option>
+                    <option>Child Sexual Abuse</option>
+                    <option>Contextual Safeguarding</option>
+                    <option>Harmful Sexual Behaviour</option>
+                    <option>Knife Crime</option>
+                    <option>Safeguarding</option>
+                    <option>Trafficking</option>
+                    <option>VAWDASV</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <!-- product description input -->
+                <label class="form-label">Product Description:</label>
+                <input type="text" id="productDescription" class="form-control">
+            </div>
+
+            <div class="mb-3">
+                <!-- resource cost input -->
+                <label class="form-label">Cost:</label>
+                <input type="text" id="cost" class="form-control">
+            </div>
+        </div>
+
+        <!-- Right Column of input labels-->
+        <div class="col-md-6">
+            <div class="mb-3">
+                <!-- resoruce age input -->
+                <label class="form-label">Age:</label>
+                <input type="text" id="age" class="form-control">
+            </div>
+
+            <div class="mb-3">
+                <!-- link to resource input -->
+                <label class="form-label">Link:</label>
+                <input type="text" id="link" class="form-control">
+            </div>
+
+            <div class="mb-3">
+                <!-- contact details for the resoruce input -->
+                <label class="form-label">Contact:</label>
+                <input type="text" id="contact" class="form-control">
+            </div>
+
+            <div class="mb-3">
+                <!-- access level of resoruce (dropdown menu of allowed inputs) -->
+                <label class="form-label">Level:</label>
+                <select id="level" class="form-control">
+                    <option value="3">Admin</option>
+                    <option value="2">Staff</option>
+                    <option value="1">Student</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <!-- button to add resource (called in different function) -->
+            <button id="submitResource" class="btn btn-feature">Add Resource</button>
+        </div>
+    </div>
 </div>
 
-<div class="mb-3">
-    <!-- user can only choose from a fixed no. of products - to align with tables set values -->
-    <label>Product Type:
-        <select id="productType" class="form-control">
-            <option>Healthy Relationships</option>
-            <option>Preventing VAWG</option>
-            <option>Exploitation</option>
-            <option>Violence Prevention</option>
-            <option>Online safety</option>
-            <option>Drugs and alcohol</option>
-            <option>Prevent</option>
-            <option>Smoking and vaping</option>
-            <option>Harmful Sexual Behaviours</option>
-            <option>Child Sexual Abuse</option>
-            <option>Contextual Safeguarding</option>
-            <option>Harmful Sexual Behaviour</option>
-            <option>Knife Crime</option>
-            <option>Safeguarding</option>
-            <option>Trafficking</option>
-            <option>VAWDASV</option>
-        </select>
-    </label>
+<hr class="my-4">
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-6">
+            <input type="text" id="search" placeholder="Search by organisation" class="form-control">
+        </div>
+    </div>
+<!-- table to display organisations from the database (for delete resources section of page) -->
+    <div class="row mt-3">
+        <div class="col-12">
+            <table class="table table-bordered">
+                <thead class="table-header">  
+                    <tr>
+                        <th>ID</th>
+                        <th>Organisation Name</th>
+                        <th>Product Type</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="results"></tbody>
+            </table>
+        </div>
+    </div>
 </div>
 
-<div class="mb-3">
-    <label>Product Description: <input type="text" id="productDescription" class="form-control"></label>
-</div>
-
-<div class="mb-3">
-    <label>Cost: <input type="text" id="cost" class="form-control"></label>
-</div>
-
-<div class="mb-3">
-    <label>Age: <input type="text" id="age" class="form-control"></label>
-</div>
-
-<div class="mb-3">
-    <label>Link: <input type="text" id="link" class="form-control"></label>
-</div>
-
-<div class="mb-3">
-    <label>Contact: <input type="text" id="contact" class="form-control"></label>
-</div>
-
-<div class="mb-3">
-    <!-- only 3 levels to choose from, to match table structure -->
-    <label>Level: 
-        <select id="level" class="form-control">
-            <option value="3">Admin</option>
-            <option value="2">Staff</option>
-            <option value="1">Student</option>
-        </select>
-    </label>
-</div>
-<!-- button to submit the new resource added to the table -->
-<button id="submitResource" class="btn btn-primary">Add Resource</button>
-
-<hr>
-<div class="mb-3">
-    <input type="text" id="search" placeholder="Search by organisation" class="form-control">
-</div>
-
-<table class="table table-bordered">
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Organisation Name</th>
-            <th>Product Type</th>
-            <th>Action</th>
-        </tr>
-    </thead>
-    <tbody id="results"></tbody>
-</table>
-<!-- import javascript file -->
-<script src="{{ url_for('static', filename='addResources.js') }}"></script>
-<script src="{{ url_for('static', filename='deleteResources.js') }}"></script>
+<!-- link to javaScript files (linked via flask) -->
+<script src="{{ url_for('static', filename='addResource.js') }}"></script>
+<script src="{{ url_for('static', filename='deleteResource.js') }}"></script>
 </body>
 </html>
