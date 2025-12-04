@@ -1,0 +1,22 @@
+<body>
+<h2>Your Pinned Items</h2>
+<div id="pinnedGrid"></div>
+
+<script>
+const userId = 1; // TODO: replace with real session
+
+fetch(`/pinned/${userId}`)
+  .then(res => res.json())
+  .then(items => {
+      const grid = document.getElementById("pinnedGrid");
+      items.forEach(o => {
+           grid.insertAdjacentHTML("beforeend", `
+               <div class="item">
+                 <h3>${o.OrgName}</h3>
+                 <p>${o.ProductDescription}</p>
+               </div>
+           `);
+      });
+  });
+</script>
+</body>
