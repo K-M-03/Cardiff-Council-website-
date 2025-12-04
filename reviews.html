@@ -8,3 +8,27 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+<body>
+    <iframe src="/navbar" style="width: 100%; border: none; height: 80px;"></iframe>
+    <!-- adding page features in a container to help layout & consistency between pages -->
+    <div class="container">
+        <h2>Review Resources</h2>
+        <form id="resourceForm">
+    <select id="orgName" required>
+        <option value="">Select Organisation</option>
+        {% for org in orgs %}
+            <option value="{{ org['OrgName'] }}">{{ org['OrgName'] }}</option>
+        {% endfor %}
+    </select>
+    <input type="number" id="orgRating" min="1" max="5" placeholder="Rating (1-5)" required/>
+    <input type="text" id="orgReview" placeholder="Your review:" required />
+    <button type="submit">Submit</button>
+</form>
+
+        <h2>Other submissions:</h2>
+        <div id="submissions"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
