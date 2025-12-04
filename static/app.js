@@ -62,9 +62,11 @@ document.addEventListener("DOMContentLoaded", function () {
       const grid = document.getElementById("grid");
       grid.innerHTML = "";
 
-      data.forEach((o, index) => {
-        const html = `
-            <div class="item" data-category="${o.ProductType}">
+    data.forEach((o, index) => {
+    const html = `
+<div class="item" 
+     data-id="${o.ProdID}" 
+     data-category="${o.ProductType}">
               <svg viewBox="0 0 300 375" preserveAspectRatio="xMidYMid slice">
                 <defs>
                   <clipPath id="clip-${index}">
@@ -95,7 +97,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 <div class="actions">
   <a href="${o.Link}" target="_blank" class="btn">Learn more</a>
-  <button class="btn ghost">Pin Search</button>
+<button class="btn ghost pin-btn">Pin Search</button>
 </div>
 
               </div>
@@ -406,6 +408,26 @@ document.addEventListener("DOMContentLoaded", () => {
     loadOrgFilters();
     loadCostFilters();
     loadAgeFilters();
+});
+document.addEventListener("click", function (e) {
+    if (e.target.classList.contains("pin-btn")) {
+        
+        const card = e.target.closest(".item");
+        const prodId = card.dataset.id;
+
+        // TODO: Replace with REAL logged-in user ID later
+        const userId = 1;  
+
+        fetch("/pin", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({ userId, prodId })
+        })
+        .then(res => res.json())
+        .then(msg => {
+            alert("Pinned!");
+        });
+    }
 });
 
 
