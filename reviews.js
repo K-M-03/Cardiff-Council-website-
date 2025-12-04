@@ -34,3 +34,36 @@ document.addEventListener('DOMContentLoaded', function() {
             alert("Error submitting review: " + error);
         });
     });
+    function displaySubmissions(orgName) {
+        console.log("Fetching reviews for:", orgName);
+        
+        fetch(`/get_reviews?orgName=${encodeURIComponent(orgName)}`)
+            .then(res => {
+                console.log("Get reviews response status:", res.status);
+                return res.json();
+            })
+            .then(reviews => {
+                console.log("Reviews received:", reviews);
+                const container = document.getElementById("submissions");
+                container.innerHTML = "";
+
+                if (reviews.length === 0) {
+                    container.innerHTML = "<p>No reviews yet for this organization.</p>";
+                    return;
+                }
+
+                reviews.forEach((item) => {
+                    const div = document.createElement("div");
+                    div.className = "submission";
+                    div.innerHTML = `
+                        <strong>${item.orgName}</strong> (Rating: ${item.orgRating}/5)<br>
+                        ${item.orgReview}<br>
+                        <small>${item.created_at || ''}</small>
+                    `;
+                    container.appendChild(div);
+                });
+            })
+            .catch(error => {
+                console.error("Error fetching reviews:", error);
+            });
+    }
