@@ -16,6 +16,18 @@ def get_db():
 def home():
     return app.send_static_file('organisation.html')
 
+@app.route('/org-options')
+def org_options():
+    conn = get_db()
+    cursor = conn.cursor()
+    cursor.execute("SELECT DISTINCT ProductType FROM orgProduct")
+    rows = cursor.fetchall()
+    conn.close()
+
+    unique_types = [row["ProductType"] for row in rows if row["ProductType"]]
+    return jsonify(unique_types)
+
+
 
 @app.route('/orgs', methods=['GET'])
 def get_orgs():
@@ -31,6 +43,65 @@ def get_orgs():
     result = [dict(row) for row in rows]
 
     return jsonify(result)
+
+@app.route('/cost-options')
+def cost_options():
+    conn = get_db()
+    cursor = conn.cursor()
+    cursor.execute("SELECT DISTINCT Cost FROM orgProduct")
+    rows = cursor.fetchall()
+    conn.close()
+
+    # Convert rows to a list of strings
+    unique_costs = [row["Cost"] for row in rows if row["Cost"]]
+
+    return jsonify(unique_costs)
+
+@app.route('/age-options')
+def age_options():
+    conn = get_db()
+    cursor = conn.cursor()
+    cursor.execute("SELECT DISTINCT Age FROM orgProduct")
+    rows = cursor.fetchall()
+    conn.close()
+
+    unique_ages = [row["Age"] for row in rows if row["Age"]]
+    return jsonify(unique_ages)
+
+@app.route('/pin', methods=['POST'])
+def pin_item():
+    data = request.get_json()
+    user_id = data["userId"]
+    prod_id = data["prodId"]
+
+    conn = get_db()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        INSERT INTO PinnedItems (UserID, ProdID) 
+        VALUES (?, ?)
+    """, (user_id, prod_id))
+
+    conn.commit()
+    conn.close()
+
+    return jsonify({"message": "Pinned successfully!"})
+@app.route('/pinned/<int:user_id>', methods=['GET'])
+def get_pinned(user_id):
+    conn = get_db()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT orgProduct.* 
+        FROM PinnedItems
+        JOIN orgProduct ON PinnedItems.ProdID = orgProduct.ProdID
+        WHERE PinnedItems.UserID = ?
+    """, (user_id,))
+
+    rows = cursor.fetchall()
+    conn.close()
+
+    return jsonify([dict(row) for row in rows])
 
 
 if __name__ == '__main__':
