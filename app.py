@@ -1,4 +1,4 @@
-from flask import Flask, jsonify
+from flask import Flask, jsonify, render_template, request
 import sqlite3
 
 app = Flask(__name__, static_folder="static")
@@ -46,6 +46,11 @@ def get_orgs():
 
     return jsonify(result)
 
+@app.route('/pinned')
+def pinned_page():
+    return render_template('pinned.html')
+
+
 @app.route('/cost-options')
 def cost_options():
     conn = get_db()
@@ -88,6 +93,8 @@ def pin_item():
     conn.close()
 
     return jsonify({"message": "Pinned successfully!"})
+
+    
 @app.route('/pinned/<int:user_id>', methods=['GET'])
 def get_pinned(user_id):
     conn = get_db()
