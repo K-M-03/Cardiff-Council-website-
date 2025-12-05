@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Resource Review Form</title>
+    <!-- linking styles (bottstrap & CSS) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='reviewsStyle.css') }}">
+</head>
+<body>
+    <iframe src="/navbar" style="width: 100%; border: none; height: 80px;"></iframe>
+    <!-- adding page features in a container to help layout & consistency between pages -->
+    <div class="container">
+        <h2>Review Resources</h2>
+        <form id="resourceForm">
+    <select id="orgName" required>
+        <option value="">Select Organisation</option>
+        <!-- loop through org list, get organisation name to allow it to be displayed to user -->
+        <!-- adapted code from https://stackoverflow.com/questions/74898764/iterate-over-all-rows-and-columns-in-dbt-jinja (2/12/25) -->
+        <!-- ( used link above to find how to loop through column in table and obtain data) -->
+        {% for org in orgs %}
+            <option value="{{ org['OrgName'] }}">{{ org['OrgName'] }}</option>
+        {% endfor %}
+    </select>
+    <!-- creating input boxes to allow user submission -->
+    <input type="number" id="orgRating" min="1" max="5" placeholder="Rating (1-5)" required/>
+    <input type="text" id="orgReview" placeholder="Your review:" required />
+    <button type="submit">Submit</button>
+</form>
+
+        <h2>Other submissions:</h2>
+        <div id="submissions"></div>
+    </div>
+
+    <!-- linking JS file -->
+    <script src="{{ url_for('static', filename='reviewsScript.js') }}"></script>
+</body>
+</html>
