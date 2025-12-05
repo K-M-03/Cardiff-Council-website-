@@ -1,4 +1,4 @@
-// Wait for the page to fully load before running
+
 document.addEventListener('DOMContentLoaded', function() {
     console.log("DOM loaded!");
     console.log("Form element:", document.getElementById("resourceForm"));
