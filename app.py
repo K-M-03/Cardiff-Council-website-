@@ -12,9 +12,11 @@ def get_db():
     return conn
 
 
+from flask import Flask, jsonify, render_template
 @app.route('/')
 def home():
-    return app.send_static_file('organisation.html')
+    return render_template('organisation.html')
+
 
 @app.route('/org-options')
 def org_options():
