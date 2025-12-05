@@ -16,7 +16,7 @@
 
 <!--this is the header section-->
 <div class="container text-center mb-4">
-  <h1>About Cardiff Council</h1>
+  <h1>About Cardiff Council SFE</h1>
   <p>This website gives students and organisations a platform to communicate and access recources for their needs. Students can easily, and quickly search and filter resources depending on their requirements, this is made possible by the simplicity of the website. They are also able to view the organisations websites by clicking the links provided with the organisation. </p>
 </div>
 
@@ -25,17 +25,27 @@
   <div class="row">
 
  
+<!--This is code for the filter of the form-->
+<div class = "filter sec">
+
+
+
+</div>
+
 
     <!--this is the contact form and i used mt-auto to push it to the bottom-->
     <div class="col-md-4 d-flex">
       <div class="w-100 mt-auto">
 
-        <h2>Contact Me</h2>
+        <h2>Contact Us</h2>
 
         <!--this is the form for users to contact me-->
 
         <!--this will show the error messages instead of using alert-->
         <p id="errorBox" style="color: rgb(38, 138, 166); font-weight: bold;"></p>
+
+        <!-- this will show a message indicating that the message has gone through  -->
+        <p id="successBox" style="color: rgb(38, 138, 166); font-weight: bold;"></p>
 
 
         <form id="contactForm" method="POST" action="/" onsubmit="return validateForm()">
@@ -51,6 +61,19 @@
           <label for="email">Email Address:</label>
           <input type="text" class="form-control" id="email" name="email">
 
+          <br>
+
+
+          <!-- enquiry type dropdown -->
+          <label for="enquiry_type">Type of Enquiry:</label>
+          <select id="enquiry_type" name="enquiry_type" class="form-control">
+          <option value="">-- Select Enquiry Type --</option>
+          <option value="General question">General Questions</option>
+          <option value="Website Issue">Website Issue</option>
+          <option value="Resource/Organisation Request">Resource/Organisation Request</option>
+          <option value="Account Help">Account Help</option>
+          <option value="Urgent Help">Urgent Help</option>
+          </select>
           <br>
 
           <!--message box-->
@@ -72,26 +95,24 @@
       <h2>FAQ</h2>
 
       <!--faq items like from w3schools-->
-      <button class="faq-question btn w-100 text-start mb-1">How to access an organisation's website?</button>
+      <button class="faq-question btn w-100 text-start mb-1">How to access an organisation's and their resources?</button>
       <div class="faq-answer border-start ps-2 mb-3">
-        <p>You can do this by clicking the "Learn more" button next to the organisation/resource</p>
+        <p>You can do this by using the nav bar to access the organisations page and then selecting a specific resource based on your needs.</p>
       </div>
 
-      <button class="faq-question btn w-100 text-start mb-1">How to access my saved organisations?</button>
+      <button class="faq-question btn w-100 text-start mb-1">How to view the organisation's official website?</button>
       <div class="faq-answer border-start ps-2 mb-3">
-        <p>You can do this by logging/signing in to your account.</p>
+        <p>You can do this by clicking the link underneath the organistion description, and you will be securely directed to the webpage.</p>
       </div>
 
-      <button class="faq-question btn w-100 text-start mb-1">How to rate a review?</button>
+      <button class="faq-question btn w-100 text-start mb-1">How to review an organisation/recource?</button>
       <div class="faq-answer border-start ps-2 mb-3">
-        <p>You can do this by logging/signing in to your account and giving the review a rating from 1 to 5 stars based on their usefulness.</p>
+        <p>You can do this by logging/signing in to your account and giving the organisation/review a rating based on their usefulness.</p>
       </div>
 
-
-
-    </div>
-
+      
   </div>
+
 </div>
 
 <!--this links to my javascript file-->

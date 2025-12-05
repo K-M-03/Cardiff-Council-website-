@@ -35,3 +35,14 @@ input[type="submit"]:hover {
   color: white;
   transition: 0.3s;
 }
+
+/*dropdown filter feature for enquiries*/
+select.form-control {
+  padding: 8px;
+  border-radius: 5px;
+}
+
+
+
+
+
