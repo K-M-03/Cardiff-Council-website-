@@ -1,0 +1,29 @@
+:root {
+    --feature: rgb(11, 97, 109);
+}
+/* using "!important to overide any bootstrap affecting that feature */
+
+h2 {
+    background-color: var(--feature) !important;
+    color: white !important;
+    text-align: center;
+}
+.section-title {
+    color: var(--feature);
+    font-weight: 600;
+}
+.btn-feature {
+    background-color: var(--feature) !important;
+    border-color: var(--feature) !important;
+    color: white !important;
+    display: block;
+    margin: 0 auto;
+}
+.btn-feature:hover {
+    background-color: rgb(8, 80, 90) !important;
+    border-color: rgb(8, 80, 90) !important;
+}
+.table-header {
+    background-color: var(--feature) !important;
+    color: white !important;
+}
