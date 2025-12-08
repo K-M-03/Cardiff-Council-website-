@@ -23,3 +23,7 @@ h2 {
     background-color: rgb(8, 80, 90) !important;
     border-color: rgb(8, 80, 90) !important;
 }
+.table-header {
+    background-color: var(--feature) !important;
+    color: white !important;
+}
