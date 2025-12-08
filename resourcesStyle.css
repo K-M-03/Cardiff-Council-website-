@@ -2,3 +2,9 @@
     --feature: rgb(11, 97, 109);
 }
 /* using "!important to overide any bootstrap affecting that feature */
+
+h2 {
+    background-color: var(--feature) !important;
+    color: white !important;
+    text-align: center;
+}
