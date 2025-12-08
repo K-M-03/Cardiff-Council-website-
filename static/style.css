@@ -189,7 +189,7 @@ h1 {
   padding: 2px 8px;
   border-radius: 6px;
   font-size: 11px;
-  color: #444;
+  color: #555555;
 }
 
 /* ------------------------------
@@ -246,7 +246,7 @@ clipPath circle {
 
 .copy {
   font-size: 14px;
-  color: #666;
+  color: #f9f9f9;
   margin-bottom: 14px;
 }
 
@@ -333,4 +333,16 @@ clipPath circle {
   .items {
     grid-template-columns: 1fr;
   }
+}
+.item svg {
+    background: #007373;   /* teal background */
+    border-radius: 12px;
+}
+
+.svg-masked-text {
+    fill: white;           /* white title text on teal */
+}
+.item {
+    background: #008080;
+    color: white;
 }
