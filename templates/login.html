@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css" rel="stylesheet">
+        <link href="{{url_for('static', filename='loginStyle.css') }}" rel="stylesheet">
+    </head>
+    <body>
+        <div class="container">
+            <h2>Login</h2>
+            <form>
+                <div class="inputGroup">
+                    <div>
+                        <label>Email</label>
+                        <input type="email" id="email" placeholder="Enter your email" required/>
+                    </div>
+                    <div>
+                        <label>Password</label>
+                        <input type="password" id="password" placeholder="Enter your password" required minlength="6"/>
+                    </div>
+                </div>
+                <button type="submit">Login</button>
+                <div class="signupLink">
+                    Don't have an account? <a href="/">Sign Up</a>
+                </div>
+            </form>
+        </div>
+        <script src="{{url_for('static', filename='login.js') }}"></script>
+    </body>
+</html>
