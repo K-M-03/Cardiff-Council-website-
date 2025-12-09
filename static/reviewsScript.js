@@ -1,19 +1,19 @@
-
+//wait for page to load fully before running
 document.addEventListener('DOMContentLoaded', function() {
     console.log("DOM loaded!");
     console.log("Form element:", document.getElementById("resourceForm"));
 
-    
+    //listen for submission of resource form - message displayed after submission
     document.getElementById("resourceForm").addEventListener("submit", function(e) {
         e.preventDefault();
         console.log("Form submitted!");
-
+        //retrive header names from table in database
         const orgName = document.getElementById("orgName").value;
         const orgRating = document.getElementById("orgRating").value;
         const orgReview = document.getElementById("orgReview").value;
 
         console.log("Form data:", { orgName, orgRating, orgReview });
-
+        //send review to backend to be stored inreviews table in database
         fetch("/add_review", {
             method: "POST",
             headers: {"Content-Type": "application/json"},
