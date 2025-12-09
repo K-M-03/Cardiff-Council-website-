@@ -11,6 +11,7 @@
     <header>
         <h1>Your Pinned Organisations</h1>
         <p class="subtitle">These are the organisations you have pinned.</p>
+        <!--Links the user back to the organisation page.-->
         <a href="{{ url_for('home') }}" class="pinned-btn">Back to Organisations</a>
     </header>
 
@@ -20,8 +21,9 @@
 </div>
 
 <script>
+   // Retrieves user information from the database.
 document.addEventListener("DOMContentLoaded", () => {
-    // TEMP: user 1 – later replace with real logged-in user
+
     const userId = 1;
 
     fetch(`/pinned/${userId}`)
@@ -61,7 +63,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </script>
 </body>
 </html>
-<!-- Footer -->
+ <!-- Extra spacing before footer -->
  <br>
  <br>
  <br>
@@ -83,6 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
   <br>
  <br>
  <br>
+ <!-- Footer -->
 	<section id="footer">
 		<div class="container">
 			<div class="row text-center text-xs-center text-sm-left text-md-left">
