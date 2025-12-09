@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="/static/style.css">
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+<script src="{{ url_for('static', filename='searchscript.js') }}" defer></script>
 
 
     <!-- Bootstrap 5 -->
@@ -26,6 +27,14 @@
 
     <a href="/pinned" class="pinned-btn">View Pinned</a>
 </header>
+<div class="search-bar mb-3">
+    <input 
+        type="text" 
+        id="searchInput" 
+        class="form-control" 
+        placeholder="Search organisations..."
+    >
+</div>
 
 
 
