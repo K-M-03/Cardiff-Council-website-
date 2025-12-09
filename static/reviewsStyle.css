@@ -1,11 +1,11 @@
-
+/* styling for body */
 body {
     font-family: Arial, sans-serif;
     background-color: #f9f9f9;
     text-align: center;
     margin-top: 50px;
 }#
-
+/* container styling */
 .container {
     width: 400px;
     margin: auto;
@@ -15,22 +15,22 @@ body {
     border-radius: 8px;
     box-shadow: 0 0 10px #ccc;
 }
-
+/* header styling for title */
 h2 {
     color: #203f3a;
 }
-
+/* form styling - adding spacing */
 form {
     margin-bottom: 25px;
 }
-
+/* styling for input boxes and buttons */
 input, select, button {
     display: block;
     width: 100%;
     margin: 10px 0;
     padding: 10px;
 }
-
+/* styling for submission button */
 .submission {
     border-bottom: 1px ;
     padding: 10px;
