@@ -29,6 +29,42 @@ h2 {
     font-weight: 600;
 }
 
+.roleSelection {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.roleSelection label {
+    color: white;
+    font-weight: 500;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.roleSelection select {
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    outline: none;
+    background: white;
+    cursor: pointer;
+}
+
+.roleSelection select:focus {
+    border-color: white;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+    outline: none;
+}
+
+.roleSelection select:hover {
+    border-color: #d0d0d0;
+}
+
 .inputGroup {
     display: flex;
     flex-direction: column;

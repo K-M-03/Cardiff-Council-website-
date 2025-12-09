@@ -22,6 +22,11 @@ document.querySelector('form').addEventListener('submit', async function(e) {
     const phone = document.querySelector('input[type="number"]').value.trim();
     
     // Validation checks
+    if (!userRole) {
+        alert('Please select your role.');
+        return;
+    }
+
     if (!fullName) {
         alert('Please enter your full name.');
         return;
@@ -42,7 +47,14 @@ document.querySelector('form').addEventListener('submit', async function(e) {
         return;
     }
 
+    const accessLevelMap = {
+        'student': 1,
+        'teacher': 2,
+        'organisation': 3
+    };
+
     const userData = {
+        accessLevel: accessLevelMap[userRole],
         fullName : fullName,
         email : email,
         password : password,
