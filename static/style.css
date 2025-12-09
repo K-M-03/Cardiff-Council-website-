@@ -30,6 +30,22 @@
   padding: 10px 14px;
   border-radius: 6px;
 }
+.pinned-btn {
+    background: #0B616D !important;
+    color: white !important;
+    padding: 10px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.pinned-btn:hover {
+    background: #094F58 !important;
+    color: white !important;
+}
+
 
 /* Dropdown container */
 .dropdown {
@@ -335,7 +351,7 @@ clipPath circle {
   }
 }
 .item svg {
-    background: #007373;   /* teal background */
+    background: #8ec8c8;   /* teal background */
     border-radius: 12px;
 }
 
@@ -346,3 +362,8 @@ clipPath circle {
     background: #008080;
     color: white;
 }
+.svg-text,
+.svg-masked-text {
+    fill: white !important;
+}
+
