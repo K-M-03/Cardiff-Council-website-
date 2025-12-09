@@ -1,6 +1,6 @@
 from flask import Flask, jsonify, render_template, request
 import sqlite3
-
+# This creates the Flask app and tells it where static files are stored
 app = Flask(__name__, static_folder="static")
 
 DB_PATH = "Cardiff Council.db"   # <-- make sure this file is in the SAME folder as app.py
@@ -94,7 +94,7 @@ def pin_item():
 
     return jsonify({"message": "Pinned successfully!"})
 
-    
+    # Gets all the pinned items for the user.
 @app.route('/pinned/<int:user_id>', methods=['GET'])
 def get_pinned(user_id):
     conn = get_db()
