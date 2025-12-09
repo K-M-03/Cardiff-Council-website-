@@ -30,21 +30,27 @@
   padding: 10px 14px;
   border-radius: 6px;
 }
+.header-bar {
+    display: flex;
+    justify-content: space-between; /* pushes button to the RIGHT */
+    align-items: center;
+    margin-bottom: 20px;
+}
+
 .pinned-btn {
-    background: #0B616D !important;
-    color: white !important;
+    background: #0B616D;
+    color: white;
     padding: 10px 16px;
     border-radius: 6px;
     text-decoration: none;
-    display: inline-block;
     font-size: 14px;
-    margin-bottom: 12px;
+    font-weight: 600;
 }
 
 .pinned-btn:hover {
-    background: #094F58 !important;
-    color: white !important;
+    background: #084d57;
 }
+
 
 
 /* Dropdown container */
