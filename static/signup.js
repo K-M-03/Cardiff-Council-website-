@@ -16,6 +16,7 @@ document.querySelector('form').addEventListener('submit', async function(e) {
     e.preventDefault();
     
     // Get form values
+    const userRole = document.querySelector('#userRole').value;
     const fullName = document.querySelector('input[type="text"]').value.trim();
     const email = document.querySelector('input[type="email"]').value.trim();
     const password = document.querySelector('input[type="password"]').value;
