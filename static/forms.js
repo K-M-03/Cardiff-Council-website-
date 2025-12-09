@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", function() {
       if (answer.style.display === "block") {
         answer.style.display = "none";
       } else {
-        answer.style.display = "
+        answer.style.display = "block" ;
       }
     });
   }
