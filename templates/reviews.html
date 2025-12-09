@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='reviewsStyle.css') }}">
 </head>
 <body>
-    <iframe src="/navbar" style="width: 100%; border: none; height: 80px;"></iframe>
+    {% include "navbar.html" %}
     <!-- adding page features in a container to help layout & consistency between pages -->
     <div class="container">
         <h2>Review Resources</h2>
