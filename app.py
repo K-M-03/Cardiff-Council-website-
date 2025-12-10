@@ -3,30 +3,26 @@ from flask import Flask, render_template, request
 app = Flask(__name__)
 
 @app.route("/", methods=["GET", "POST"])
-def index():
-    message = ""
-
-    # if the form was submitted
+def contact():
     if request.method == "POST":
+        # get form values (still works)
         name = request.form.get("firstname_and_surname")
         email = request.form.get("email")
-        message_text = request.form.get("message")
+        enquiry_type = request.form.get("enquiry_type")
+        message = request.form.get("message")
 
-        # simple server-side validation
-        if not name or not email or not message_text:
-            message = "Please fill in all fields."
-        elif "@" not in email or "." not in email:
-            message = "Please enter a valid email address."
-        else:
-            message = "Form submitted successfully."
+        # DO NOT save to database yet
+        # simply return success message to page
+        return render_template("contact.html", success=True)
 
-    return render_template("contact.html", message=message)
+    return render_template("contact.html")
+
+
+@app.route("/admin")
+def admin():
+    # for now: no database, no enquiries list
+    return render_template("admin.html")
+
 
 if __name__ == "__main__":
     app.run(debug=True)
-
-
-
-
-
-            

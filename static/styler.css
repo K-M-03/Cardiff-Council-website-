@@ -10,9 +10,14 @@ body {
   padding: 20px;
 }
 
+/*make left/right sides spaced nicely*/
+.container .row {
+  align-items: flex-start;
+}
+
 /*faq questions styling*/
 .faq-question {
-  background-color: transparent; /*makes them plain*/
+  background-color: transparent;
   border: 1px solid #ddd;
   padding: 10px;
   cursor: pointer;
@@ -41,7 +46,6 @@ select.form-control {
   padding: 8px;
   border-radius: 5px;
 }
-
 
 
 

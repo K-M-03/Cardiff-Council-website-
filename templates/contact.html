@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!DOCTYPE html> 
 <html>
 <head>
 
@@ -24,77 +24,60 @@
 <div class="container">
   <div class="row">
 
- 
-<!--This is code for the filter of the form-->
-<div class = "filter sec">
+    <!-- CONTACT FORM (LEFT SIDE) -->
+    <div class="col-md-6">
+      <h2>Contact Us</h2>
 
+      <!--this will show the error messages instead of using alert-->
+      <p id="errorBox" style="color: rgb(38, 138, 166); font-weight: bold;"></p>
 
+      <!-- this will show a message indicating that the message has gone through  -->
+      <p id="successBox" style="color: rgb(38, 138, 166); font-weight: bold;"></p>
 
-</div>
+      <!--this is the form for users to contact me-->
+      <form id="contactForm" method="POST" action="/" onsubmit="return validateForm()">
 
+        <!--name input-->
+        <label for="firstname_and_surname">First name and Surname:</label>
+        <input type="text" class="form-control" id="firstname_and_surname" name="firstname_and_surname">
 
-    <!--this is the contact form and i used mt-auto to push it to the bottom-->
-    <div class="col-md-4 d-flex">
-      <div class="w-100 mt-auto">
+        <br>
 
-        <h2>Contact Us</h2>
+        <!--email input-->
+        <label for="email">Email Address:</label>
+        <input type="text" class="form-control" id="email" name="email">
 
-        <!--this is the form for users to contact me-->
+        <br>
 
-        <!--this will show the error messages instead of using alert-->
-        <p id="errorBox" style="color: rgb(38, 138, 166); font-weight: bold;"></p>
-
-        <!-- this will show a message indicating that the message has gone through  -->
-        <p id="successBox" style="color: rgb(38, 138, 166); font-weight: bold;"></p>
-
-
-        <form id="contactForm" method="POST" action="/" onsubmit="return validateForm()">
-
-
-          <!--name input-->
-          <label for="firstname_and_surname">First name and Surname:</label>
-          <input type="text" class="form-control" id="firstname_and_surname" name="firstname_and_surname">
-
-          <br>
-
-          <!--email input-->
-          <label for="email">Email Address:</label>
-          <input type="text" class="form-control" id="email" name="email">
-
-          <br>
-
-
-          <!-- enquiry type dropdown -->
-          <label for="enquiry_type">Type of Enquiry:</label>
-          <select id="enquiry_type" name="enquiry_type" class="form-control">
+        <!-- enquiry type dropdown -->
+        <label for="enquiry_type">Type of Enquiry:</label>
+        <select id="enquiry_type" name="enquiry_type" class="form-control">
           <option value="">-- Select Enquiry Type --</option>
           <option value="General question">General Questions</option>
           <option value="Website Issue">Website Issue</option>
           <option value="Resource/Organisation Request">Resource/Organisation Request</option>
           <option value="Account Help">Account Help</option>
           <option value="Urgent Help">Urgent Help</option>
-          </select>
-          <br>
+        </select>
 
-          <!--message box-->
-          <label for="message">Enter Message:</label>
-          <textarea id="message" class="form-control" name="message" rows="4"></textarea>
+        <br>
 
-          <br>
+        <!--message box-->
+        <label for="message">Enter Message:</label>
+        <textarea id="message" class="form-control" name="message" rows="4"></textarea>
 
-          <!--submit button-->
-          <input type="submit" class="btn btn-outline-primary w-100" value="Submit">
+        <br>
 
-        </form>
+        <!--submit button-->
+        <input type="submit" class="btn btn-outline-primary w-100" value="Submit">
 
-      </div>
+      </form>
     </div>
 
-    <!--this is the faq section on the right-->
-    <div class="col-md-4">
+    <!-- FAQ SECTION (RIGHT SIDE) -->
+    <div class="col-md-6">
       <h2>FAQ</h2>
 
-      <!--faq items like from w3schools-->
       <button class="faq-question btn w-100 text-start mb-1">How to access an organisation's and their resources?</button>
       <div class="faq-answer border-start ps-2 mb-3">
         <p>You can do this by using the nav bar to access the organisations page and then selecting a specific resource based on your needs.</p>
@@ -110,9 +93,9 @@
         <p>You can do this by logging/signing in to your account and giving the organisation/review a rating based on their usefulness.</p>
       </div>
 
-      
-  </div>
+    </div>
 
+  </div>
 </div>
 
 <!--this links to my javascript file-->

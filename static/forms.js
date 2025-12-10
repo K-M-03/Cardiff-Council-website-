@@ -24,7 +24,6 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 
 
-
 /*this function checks the form inputs*/
 function validateForm() {
 
@@ -50,3 +49,13 @@ function validateForm() {
 
   return true;
 }
+
+
+
+
+
+
+
+
+
+
