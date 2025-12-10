@@ -7,6 +7,8 @@
         <link href = "{{url_for('static', filename='signupStyle.css') }}" rel = "stylesheet">
     </head>
     <body>
+        <!-- Added navbar link through jinja -->
+        {% include "navbar.html" %}
         <div class = "container">
             <h2> Create Account</h2>
             <form>
