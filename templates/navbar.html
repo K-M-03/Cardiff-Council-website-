@@ -1,3 +1,4 @@
+<!-- these are the links to the stylehseets needed. There's an link for bootstrap icons and linked css through flask-->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
 <link rel="stylesheet" href="{{ url_for('static', filename='navbarstyle.css') }}">
 
@@ -6,6 +7,7 @@
     <div class="logo">
       <img src="{{ url_for('static', filename='logo.jpeg') }}" alt="SAFE logo">
     </div>
+    <!--Created links as a list and the list is on a horizontal bar-->
     <ul class="navbarlinks" id="navbarlinks">
         <li><a href = "{{url_for('home')}}"><i class="bi bi-house"></i> Home</a></li>
         <li><a href = "{{url_for('resources')}}"><i class = "bi bi-file-text"></i> Resources</a></li>
@@ -13,6 +15,7 @@
         <li><a href = "{{url_for('organisations')}}"><i class = "bi bi-people"></i> Organisations</a></li>
         <li><a href = "{{url_for('contact')}}"><i class = "bi bi-telephone"></i> Contact</a></li>
     </ul>
+    <!--Created seperate link for login-->
     <a href = "{{url_for('signup')}}" class = "loginLink"><i class = "bi bi-person"></i> Login</a>
   </div>
 </nav>
