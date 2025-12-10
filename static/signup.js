@@ -63,6 +63,7 @@ document.querySelector('form').addEventListener('submit', async function(e) {
     };
 
     try {
+        //Sends signup data to Flask backend using POST with JSON payload
         const response = await fetch ('/signup', {
             method: 'POST',
             headers: {
@@ -70,17 +71,20 @@ document.querySelector('form').addEventListener('submit', async function(e) {
             },
             body: JSON.stringify(userData)
         });
-
+        // Convert server response into JSON
         const result = await response.json();
+        // Handles success response from backend
         if (result.success) {
             alert(result.message);
             console.log("User ID:", result.userId)
-            document.querySelector('form').reset();
+            document.querySelector('form').reset();     // Clears the form inputs after submission
         } else {
             alert(result.message);
         }
     } catch (error) {
-        console.error('Error:', error);
+        console.error('Error:', error); // notifies the user of any errors
         alert('An error occurred. Please try again.');
     }
 });
+
+// Reference for posting data: https://www.youtube.com/watch?v=DqyJFV7QJqc

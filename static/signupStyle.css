@@ -4,6 +4,7 @@
     box-sizing: border-box;
 }
 
+/* Centers the signup form on the screen using flexbox and applies white background for contrast. */
 body {
     background: white;
     min-height: 100vh;
@@ -19,7 +20,7 @@ body {
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
     padding: 40px;
     max-width: 500px;
-    width: 100%;
+    width: 100%;    /* Responsive width */
 }
 
 h2 {
@@ -29,6 +30,9 @@ h2 {
     font-weight: 600;
 }
 
+/* dropdown for role
+Allows users to choose Student or Teacher or Organisation.
+Visually separated with padding and a divider line. */
 .roleSelection {
     display: flex;
     flex-direction: column;
@@ -55,6 +59,7 @@ h2 {
     cursor: pointer;
 }
 
+/* Focus state to improve accessibility */
 .roleSelection select:focus {
     border-color: white;
     box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
@@ -105,6 +110,8 @@ input[type="number"]:focus {
     outline: none;
 }
 
+
+/* Hover effects */
 button[type="submit"] {
     width: 100%;
     padding: 14px;
@@ -129,6 +136,7 @@ button[type="submit"]:active {
     transform: translateY(0);
 }
 
+/* navigatates to login page if user already registered. */
 .loginLink {
     text-align: center;
     color: white;
