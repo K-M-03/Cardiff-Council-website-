@@ -26,3 +26,24 @@ def admin():
 
 if __name__ == "__main__":
     app.run(debug=True)
+
+
+import sqlite3
+
+conn = sqlite3.connect("Cardiff Council.db")
+cursor = conn.cursor()
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS enquiry (
+    EnquiryID INTEGER PRIMARY KEY AUTOINCREMENT,
+    Name TEXT NOT NULL,
+    Email TEXT NOT NULL,
+    Enquiry_Type TEXT NOT NULL,
+    Message TEXT NOT NULL
+);
+""")
+
+conn.commit()
+conn.close()
+
+print("Database created successfully!")
