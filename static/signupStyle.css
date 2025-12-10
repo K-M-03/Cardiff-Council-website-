@@ -110,6 +110,23 @@ input[type="number"]:focus {
     outline: none;
 }
 
+/* Password match indicator styling */
+.password-message {
+    display: block;
+    margin-top: 5px;
+    font-size: 13px;
+    font-weight: 500;
+    min-height: 18px;
+}
+
+.password-message.match {
+    color: #4CAF50;
+}
+
+.password-message.no-match {
+    color: #ff6b6b;
+}
+
 
 /* Hover effects */
 button[type="submit"] {
