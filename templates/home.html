@@ -2,15 +2,20 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+     <!-- Ensures mobile-friendly scaling and responsive layout -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SAFE Cardiff - Home</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link rel="stylesheet" href="{{url_for('static', filename='homeStyle.css')}}">
 </head>
 <body>
+    <!-- Added navbar link through jinja for consistency and reusability -->
+    {% include "navbar.html" %}
     <section class="hero">
         <div class="hero-content">
+            <!-- Introduces the website purpose and provides quick access to essential actions. -->
             <h1>Protecting Young People in Wales</h1>
+            <!-- Brief description helps users immediately understand the site's mission -->
             <p>SAFE Cardiff is dedicated to safeguarding adolescents from exploitation through education, support, and community partnerships.</p>
             <div class="hero-buttons">
                 <a href="#support" class="btn btn-primary">Get Help Now</a>
@@ -22,6 +27,7 @@
         <div class="container">
             <h2 class="section-title">Understanding Exploitation</h2>
             <p class="section-subtitle">Learn about the different forms of exploitation that can affect young people</p>
+            <!-- Card layout showing different categories of exploitation -->
             <div class="card-grid">
                 <div class="card">
                     <div class="card-icon"><i class="bi bi-phone"></i></div>
