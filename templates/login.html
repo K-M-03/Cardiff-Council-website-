@@ -2,6 +2,7 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8">
+        <!-- Ensures proper scaling and responsiveness on mobile devices -->
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css" rel="stylesheet">
         <link href="{{url_for('static', filename='loginStyle.css') }}" rel="stylesheet">
@@ -10,22 +11,26 @@
         <div class="container">
             <h2>Login</h2>
             <form>
+                <!-- Grouping input fields for cleaner structure and styling -->
                 <div class="inputGroup">
                     <div>
                         <label>Email</label>
                         <input type="email" id="email" placeholder="Enter your email" required/>
                     </div>
                     <div>
+                        <!-- minlength improves security by enforcing stronger passwords -->
                         <label>Password</label>
                         <input type="password" id="password" placeholder="Enter your password" required minlength="6"/>
                     </div>
                 </div>
                 <button type="submit">Login</button>
+                <!-- Uses Flask url_for to ensure correct routing -->
                 <div class="signupLink">
-                    Don't have an account? <a href="/">Sign Up</a>
+                    Don't have an account? <a href="{{url_for('signup')}}">Sign Up</a>
                 </div>
             </form>
         </div>
+        <!-- Loaded at end of file so DOM elements are fully available -->
         <script src="{{url_for('static', filename='login.js') }}"></script>
     </body>
 </html>
