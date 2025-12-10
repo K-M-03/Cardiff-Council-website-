@@ -4,15 +4,17 @@
     box-sizing: border-box;
 }
 
+/* Allows font styling for the whole webpage to be sans-serif as it is accessible. */
 body {
     font-family: sans-serif;
 }
 
+/* the colours are used to match the theme of the website */
 nav {
 background: rgb(11, 94, 109);
 padding: 0;
-box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-position: sticky;
+box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); 
+position: sticky;   /* keeps nav fixed at the top while scrolling */
 top: 0;
 z-index: 1000;
 }
@@ -21,11 +23,13 @@ z-index: 1000;
     max-width: 1200px;
     margin: 0;
     display: flex;
-    justify-content: flex-start;
+    justify-content: flex-start;    /* allows logo and links from left to right */
     align-items: center;
     padding: 0 20px;
 }
 
+
+/* logo (SAFE) section */
 .logo {
     display: flex;
     align-items: center;
@@ -49,12 +53,13 @@ z-index: 1000;
     text-decoration: none;
     padding: 12px 24px;
     border-radius: 5px;
-    transition: all;
+    transition: all;    /* Hover effect */
     font-weight: 500;
     font-size: 20px;
-    position: relative;
+    position: relative; /* Underline animation */
 }
 
+/* colour change and animation change when hovering */
 .navbarlinks a:hover {
     background-color: rgba(255, 255, 255, 0.15);
     transform: translateY(-2px);
@@ -85,6 +90,7 @@ z-index: 1000;
     width: 0;
 }
 
+/* Mobile friendly, allows for hamburger icon */
 .mobileMenu {
     display: none;
     background: none;
@@ -110,6 +116,8 @@ z-index: 1000;
     transform: translateY(-2px);
 }
 
+
+/* converts the navbar into a sliding drawer */
 @media (max-width: 768px) {
     .navbarcontainer {
         justify-content: space-between;
@@ -147,3 +155,5 @@ z-index: 1000;
         display: block;
     }
 }
+
+/* References used for hamburger menu: https://www.youtube.com/watch?v=U8smiWQ8Seg */
