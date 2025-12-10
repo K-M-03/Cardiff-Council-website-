@@ -1,24 +1,27 @@
 <!DOCTYPE html>
-<html lang = "en">
-    <head>
-        <!-- Meta tages make sures proper character encoding and makes layout responsive on all devices -->
-        <meta charset = "UTF-8">
-        <meta name = "viewport" content = "width=device-width, initial-scale=1.0">
-        <!-- Added bootstrap -->
-        <link href = "https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css" rel = "stylesheet">
-        <link href = "{{url_for('static', filename='signupStyle.css') }}" rel = "stylesheet">
-    </head>
-    <body>
-        <!-- Added navbar link through jinja for consistency and reusability -->
-        {% include "navbar.html" %}
-        <div class = "container">
-            <h2> Create Account</h2>
-            <!-- form which collects essential user details depending on selected role.
-                Validation is handled by both HTML attributes + JS -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <!-- Custom CSS -->
+    <link href="{{ url_for('static', filename='signupStyle.css') }}" rel="stylesheet">
+</head>
+<body>
+    {% include "navbar.html" %}
+
+    <!-- Signup form wrapper -->
+    <div class="signup-wrapper">
+        <div class="container">
+            <h2>Create Account</h2>
             <form>
                 <div class="roleSelection">
-                    <!-- Created a dropdown to select role -->
-                     <!-- reference used: https://www.w3schools.com/howto/howto_js_dropdown.asp -->
                     <label>I am a:</label>
                     <select id="userRole" required>
                         <option value="">Select your role</option>
@@ -27,97 +30,61 @@
                         <option value="organisation">Organisation</option>
                     </select>
                 </div>
+
                 <div class="inputGroup">
                     <div>
                         <label>Full Name</label>
-                        <input type="text" id = "fullName" placeholder = "Enter your full name" required/>
+                        <input type="text" id="fullName" placeholder="Enter your full name" required/>
                     </div>
                     <div>
                         <label>Email</label>
-                        <input type="email" id = "email" placeholder = "Enter your email" required/>
+                        <input type="email" id="email" placeholder="Enter your email" required/>
                     </div>
                     <div>
                         <label>Password</label>
-                        <!-- Minimum length required for basic security -->
-                        <input type = "password" id = "password" placeholder = "Create a password" required minlength = "6"/>
+                        <input type="password" id="password" placeholder="Create a password" required minlength="6"/>
                     </div>
                     <div>
                         <label>Confirm Password</label>
-                        <!-- Confirm password field for double security -->
-                        <input type = "password" id = "confirmPassword" placeholder = "Re-enter your password" required minlength = "6"/>
+                        <input type="password" id="confirmPassword" placeholder="Re-enter your password" required minlength="6"/>
                         <span id="passwordMatch" class="password-message"></span>
                     </div>
                     <div>
                         <label>Phone Number</label>
-                        <input type="number" id = "phone" placeholder = "Enter your phone number">
+                        <input type="number" id="phone" placeholder="Enter your phone number">
                     </div>
                 </div>
-                <!-- Creating a submit button -->
-                <button type = "submit">Sign Up</button>
-                <!-- Routes link to login page through flask url() -->
-                <div class = "loginLink">
-                    Already have an account? <a href = "{{url_for('login')}}">Login</a>
+
+                <button type="submit">Sign Up</button>
+
+                <div class="loginLink">
+                    Already have an account? <a href="{{ url_for('login') }}">Login</a>
                 </div>
             </form>
         </div>
-        <script src = "{{url_for('static', filename='signup.js') }}"></script>
-        <!-- Footer section-->
-        <section id="footer">
-            <div class="container">
-            <div class="row text-center text-xs-center text-sm-left text-md-left">
-                <div class="col-xs-12 col-sm-4 col-md-4">
-                <h5>Quick links</h5>
-                <ul class="list-unstyled quick-links">
-                    <li><a href="https://www.fiverr.com/share/qb8D02"><i class="fa fa-angle-double-right"></i>Home</a></li>
-                    <li><a href="https://www.fiverr.com/share/qb8D02"><i class="fa fa-angle-double-right"></i>About</a></li>
-                    <li><a href="https://www.fiverr.com/share/qb8D02"><i class="fa fa-angle-double-right"></i>FAQ</a></li>
-                    <li><a href="https://www.fiverr.com/share/qb8D02"><i class="fa fa-angle-double-right"></i>Get Started</a></li>
-                    <li><a href="https://www.fiverr.com/share/qb8D02"><i class="fa fa-angle-double-right"></i>Videos</a></li>
-                </ul>
-                </div>
-                <div class="col-xs-12 col-sm-4 col-md-4">
-                <h5>Quick links</h5>
-                <ul class="list-unstyled quick-links">
-                    <li><a href="https://www.fiverr.com/share/qb8D02"><i class="fa fa-angle-double-right"></i>Home</a></li>
-                    <li><a href="https://www.fiverr.com/share/qb8D02"><i class="fa fa-angle-double-right"></i>About</a></li>
-                    <li><a href="https://www.fiverr.com/share/qb8D02"><i class="fa fa-angle-double-right"></i>FAQ</a></li>
-                    <li><a href="https://www.fiverr.com/share/qb8D02"><i class="fa fa-angle-double-right"></i>Get Started</a></li>
-                    <li><a href="https://www.fiverr.com/share/qb8D02"><i class="fa fa-angle-double-right"></i>Videos</a></li>
-                </ul>
-                </div>
-                <div class="col-xs-12 col-sm-4 col-md-4">
-                <h5>Quick links</h5>
-                <ul class="list-unstyled quick-links">
-                    <li><a href="https://www.fiverr.com/share/qb8D02"><i class="fa fa-angle-double-right"></i>Home</a></li>
-                    <li><a href="https://www.fiverr.com/share/qb8D02"><i class="fa fa-angle-double-right"></i>About</a></li>
-                    <li><a href="https://www.fiverr.com/share/qb8D02"><i class="fa fa-angle-double-right"></i>FAQ</a></li>
-                    <li><a href="https://www.fiverr.com/share/qb8D02"><i class="fa fa-angle-double-right"></i>Get Started</a></li>
-                    <li><a href="https://wwwe.sunlimetech.com" title="Design and developed by"><i class="fa fa-angle-double-right"></i>Imprint</a></li>
-                </ul>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-xs-12 col-sm-12 col-md-12 mt-2 mt-sm-5">
-                <ul class="list-unstyled list-inline social text-center">
-                    <li class="list-inline-item"><a href="https://www.fiverr.com/share/qb8D02"><i class="fa fa-facebook"></i></a></li>
-                    <li class="list-inline-item"><a href="https://www.fiverr.com/share/qb8D02"><i class="fa fa-twitter"></i></a></li>
-                    <li class="list-inline-item"><a href="https://www.fiverr.com/share/qb8D02"><i class="fa fa-instagram"></i></a></li>
-                    <li class="list-inline-item"><a href="https://www.fiverr.com/share/qb8D02"><i class="fa fa-google-plus"></i></a></li>
-                    <li class="list-inline-item"><a href="https://www.fiverr.com/share/qb8D02" target="_blank"><i class="fa fa-envelope"></i></a></li>
-                </ul>
-                </div>
-                <hr>
-            </div>  
-            <div class="row">
-                <div class="col-xs-12 col-sm-12 col-md-12 mt-2 mt-sm-2 text-center text-white">
-                <p><u><a href="https://www.nationaltransaction.com/">National Transaction Corporation</a></u> is a Registered MSP/ISO of Elavon, Inc. Georgia [a wholly owned subsidiary of U.S. Bancorp, Minneapolis, MN]</p>
-                <p class="h6">© All right Reversed.<a class="text-green ml-2" href="https://www.sunlimetech.com" target="_blank">Sunlimetech</a></p>
-                </div>
-                <hr>
-            </div>  
-            </div>
-        </section>
-        <!-- /Footer -->
+    </div>
 
-    </body>
+    <!-- Footer stays outside the flex wrapper -->
+    <section id="footer">
+        <div class="container">
+            <div class="row text-center">
+                <ul class="list-unstyled list-inline social">
+                    <li class="list-inline-item"><a href="#"><i class="fa fa-facebook"></i></a></li>
+                    <li class="list-inline-item"><a href="#"><i class="fa fa-twitter"></i></a></li>
+                    <li class="list-inline-item"><a href="#"><i class="fa fa-instagram"></i></a></li>
+                    <li class="list-inline-item"><a href="#"><i class="fa fa-google-plus"></i></a></li>
+                    <li class="list-inline-item"><a href="#"><i class="fa fa-envelope"></i></a></li>
+                </ul>
+            </div>
+            <div class="row text-center text-white">
+                <p class="h6">© All rights reserved. <a class="text-green ml-2" href="https://www.sunlimetech.com" target="_blank">Sunlimetech</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js"></script>
+    <script src="{{ url_for('static', filename='signup.js') }}"></script>
+</body>
 </html>

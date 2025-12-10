@@ -1,11 +1,10 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+* { margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
 }
 
-/* Centers the signup form on the screen using flexbox and applies white background for contrast. */
-body {
+/* Centers the signup form on the screen using flexbox */
+.signup-wrapper {
     background: white;
     min-height: 100vh;
     display: flex;
@@ -20,7 +19,7 @@ body {
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
     padding: 40px;
     max-width: 500px;
-    width: 100%;    /* Responsive width */
+    width: 100%; /* Responsive width */
 }
 
 h2 {
@@ -30,9 +29,6 @@ h2 {
     font-weight: 600;
 }
 
-/* dropdown for role
-Allows users to choose Student or Teacher or Organisation.
-Visually separated with padding and a divider line. */
 .roleSelection {
     display: flex;
     flex-direction: column;
@@ -54,16 +50,13 @@ Visually separated with padding and a divider line. */
     border-radius: 8px;
     font-size: 15px;
     transition: all 0.3s ease;
-    outline: none;
     background: white;
     cursor: pointer;
 }
 
-/* Focus state to improve accessibility */
 .roleSelection select:focus {
     border-color: white;
     box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
-    outline: none;
 }
 
 .roleSelection select:hover {
@@ -98,7 +91,6 @@ input[type="number"] {
     border-radius: 8px;
     font-size: 15px;
     transition: all 0.3s ease;
-    outline: none;
 }
 
 input[type="text"]:focus,
@@ -107,10 +99,9 @@ input[type="password"]:focus,
 input[type="number"]:focus {
     border-color: white;
     box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
-    outline: none;
 }
 
-/* Password match indicator styling */
+/* Password match indicator */
 .password-message {
     display: block;
     margin-top: 5px;
@@ -119,16 +110,10 @@ input[type="number"]:focus {
     min-height: 18px;
 }
 
-.password-message.match {
-    color: #4CAF50;
-}
+.password-message.match { color: #4CAF50; }
+.password-message.no-match { color: #ff6b6b; }
 
-.password-message.no-match {
-    color: #ff6b6b;
-}
-
-
-/* Hover effects */
+/* Button styling */
 button[type="submit"] {
     width: 100%;
     padding: 14px;
@@ -149,11 +134,9 @@ button[type="submit"]:hover {
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
 }
 
-button[type="submit"]:active {
-    transform: translateY(0);
-}
+button[type="submit"]:active { transform: translateY(0); }
 
-/* navigatates to login page if user already registered. */
+/* Login link */
 .loginLink {
     text-align: center;
     color: white;
@@ -166,9 +149,7 @@ button[type="submit"]:active {
     font-weight: 600;
 }
 
-.loginLink a:hover {
-    opacity: 0.8;
-}
+.loginLink a:hover { opacity: 0.8; }
 
 /* Footer */
 @import url('https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css');
@@ -246,13 +227,3 @@ section .section-title {
 }
 }
 
-/* Mobile Responsive */
-@media (max-width: 576px) {
-    .container {
-        padding: 30px 20px;
-    }
-    
-    h2 {
-        font-size: 24px;
-    }
-}
