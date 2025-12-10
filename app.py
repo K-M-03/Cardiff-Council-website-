@@ -1,4 +1,5 @@
 from flask import Flask, jsonify, render_template, request
+from flask_cors import CORS
 import sqlite3
 import time
 
@@ -6,6 +7,7 @@ import time
 # FLASK INITIAL SETUP
 # -------------------------------------------------------------
 app = Flask(__name__, static_folder="static")
+CORS(app)
 
 DB_PATH = "Cardiff Council.db"   # Your SQLite database
 
@@ -53,6 +55,11 @@ def init_db():
 # -------------------------------------------------------------
 @app.route('/')
 def home():
+    return render_template('home.html')
+
+
+@app.route('/organisations')
+def organisations():
     return render_template('organisation.html')
 
 
@@ -79,6 +86,18 @@ def reviews():
 @app.route("/navbar")
 def navbar():
     return render_template("navbar.html")
+
+
+# Signup page
+@app.route("/signup")
+def signup_page():
+    return render_template("signup.html")
+
+
+# Login page
+@app.route("/user-login")
+def login_page():
+    return render_template("login.html")
 
 
 # -------------------------------------------------------------
@@ -115,6 +134,26 @@ def age_options():
     conn.close()
     return jsonify([row["Age"] for row in rows if row["Age"]])
 
+@app.route("/contact", methods=["GET", "POST"])
+def contact():
+    if request.method == "POST":
+        # get form values (still works)
+        name = request.form.get("firstname_and_surname")
+        email = request.form.get("email")
+        enquiry_type = request.form.get("enquiry_type")
+        message = request.form.get("message")
+
+        # DO NOT save to database yet
+        # simply return success message to page
+        return render_template("contact.html", success=True)
+
+    return render_template("contact.html")
+
+
+@app.route("/admin")
+def admin():
+    # for now: no database, no enquiries list
+    return render_template("admin.html")
 
 # -------------------------------------------------------------
 # PINNED ORGANISATIONS SYSTEM
@@ -154,53 +193,76 @@ def get_pinned(user_id):
 
 
 # -------------------------------------------------------------
-# RESOURCE MANAGEMENT (from your 2nd file)
+# RESOURCE MANAGEMENT
 # -------------------------------------------------------------
+# # route to add a resource to the table orgProduct
 @app.route("/api/resource", methods=["POST"])
 def add_resource():
-    data = request.get_json(force=True)
+    try:
+        data = request.get_json(force=True)
+        conn = get_db_connection()
+        cur = conn.cursor()
+        #inserting into orgProudct table, with header names
+        cur.execute("""
+            INSERT INTO orgProduct
+            (ProductType, OrgName, Cost, ProductDescription,
+             Age, Link, Contact, Level)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        """, (
+            data["productType"],
+            data["orgName"],
+            int(data["cost"]),
+            data["productDescription"],
+            data["age"],
+            data.get("link"),
+            data["contact"],
+            data["level"]
+        ))
+        conn.commit()
+        conn.close()
+        return jsonify({"message": "Resource added"}), 201
+    except Exception as e:
+        print("Error adding resource:", e)
+        return jsonify({"error": str(e)}), 500
 
-    conn = get_db_connection()
-    conn.execute("""
-        INSERT INTO orgProduct
-        (ProductType, OrgName, Cost, ProductDescription, Age, Link, Contact, Level)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-    """, (
-        data["productType"],
-        data["orgName"],
-        int(data["cost"]),
-        data["productDescription"],
-        data["age"],
-        data.get("link"),
-        data["contact"],
-        data["level"]
-    ))
-    conn.commit()
-    conn.close()
-    return jsonify({"message": "Resource added"}), 201
-
-
+# route to search for resource (for deleting)
 @app.route("/api/resource/search")
 def search_resource():
-    q = request.args.get("q", "")
-    conn = get_db_connection()
-    rows = conn.execute("""
-        SELECT ProdID AS id, ProductType, OrgName
-        FROM orgProduct
-        WHERE OrgName LIKE ?
-    """, (f"%{q}%",)).fetchall()
-    conn.close()
-    return jsonify([dict(row) for row in rows])
+    try:
+        q = request.args.get("q", "")
+        conn = get_db_connection()
+        cur = conn.cursor()
+        #selecting varaibles/data from table - only certain  columns of data need to be displayed
+        cur.execute("""
+            SELECT ProdID as id, ProductType, OrgName
+            FROM orgProduct
+            WHERE OrgName LIKE ?
+        """, (f"%{q}%",))
+        rows = cur.fetchall()
+        results = [
+            {"id": r["id"], "productType": r["ProductType"], "orgName": r["OrgName"]}
+            for r in rows
+        ]
+        conn.close()
+        return jsonify(results)
+    except Exception as e:
+        print("Error searching resources:", e)
+        return jsonify({"error": str(e)}), 500
 
-
+# route to delete rows (resources) from orgProduct table
 @app.route("/api/resource/<int:id>", methods=["DELETE"])
 def delete_resource(id):
-    conn = get_db_connection()
-    conn.execute("DELETE FROM orgProduct WHERE ProdID=?", (id,))
-    conn.commit()
-    conn.close()
-    return jsonify({"message": "Resource deleted"})
-
+    try:
+        conn = get_db_connection()
+        cur = conn.cursor()
+        cur.execute("DELETE FROM orgProduct WHERE ProdID=?", (id,))
+        conn.commit()
+        conn.close()
+        return jsonify({"message": "Resource deleted"}), 200
+    except Exception as e:
+        print("Error deleting resource:", e)
+        return jsonify({"error": str(e)}), 500
+   
 
 # -------------------------------------------------------------
 # REVIEW SYSTEM
@@ -235,6 +297,111 @@ def get_reviews():
     conn.close()
 
     return jsonify([dict(row) for row in rows])
+
+
+# -------------------------------------------------------------
+# USER AUTHENTICATION (SIGNUP & LOGIN)
+# -------------------------------------------------------------
+@app.route('/signup', methods=['POST'])
+def signup():
+    try:
+        data = request.json
+        access_level = data.get('accessLevel')
+        full_name = data.get('fullName', '').strip()
+        email = data.get('email', '').strip()
+        password = data.get('password', '')
+        phone = data.get('phone', '').strip()
+       
+        # Validate inputs
+        if access_level not in [1, 2, 3]:
+            return jsonify({'success': False, 'message': 'Please select a valid role'})
+       
+        if not full_name or not email or not password:
+            return jsonify({'success': False, 'message': 'Name, email and password are required'})
+       
+        if len(password) < 6:
+            return jsonify({'success': False, 'message': 'Password must be at least 6 characters'})
+       
+        # Connect to SQLite database
+        conn = get_db()
+        cursor = conn.cursor()
+       
+        # Check if email already exists
+        cursor.execute("SELECT UserID FROM users WHERE Email = ?", (email,))
+        if cursor.fetchone():
+            conn.close()
+            return jsonify({'success': False, 'message': 'Email already registered. Go to login'})
+       
+        # Insert new user into your table with AccessLevel column
+        query = "INSERT INTO users (Name, Email, Passkey, Phone, AccessLevel) VALUES (?, ?, ?, ?, ?)"
+        cursor.execute(query, (full_name, email, password, phone, access_level))
+        conn.commit()
+        user_id = cursor.lastrowid
+        conn.close()
+       
+        # Map access level back to role name for logging
+        role_names = {1: 'Student', 2: 'Teacher', 3: 'Organisation'}
+        print(f"User created: {full_name} ({email}) - Role: {role_names[access_level]} - UserID: {user_id}")
+       
+        return jsonify({
+            'success': True,
+            'message': 'Account created successfully!',
+            'userId': user_id
+        })
+   
+    except sqlite3.Error as e:
+        print(f"Database error: {e}")
+        return jsonify({'success': False, 'message': f'Database error: {str(e)}'})
+   
+    except Exception as e:
+        print(f"Error: {e}")
+        return jsonify({'success': False, 'message': f'Error: {str(e)}'})
+
+
+@app.route('/login', methods=['POST'])
+def login():
+    try:
+        data = request.json
+        email = data.get('email', '').strip()
+        password = data.get('password', '')
+       
+        # Validate inputs
+        if not email or not password:
+            return jsonify({'success': False, 'message': 'Email and password are required'})
+       
+        # Connect to SQLite database
+        conn = get_db()
+        cursor = conn.cursor()
+       
+        # Check if user exists with matching email and password
+        cursor.execute("SELECT UserID, Name, AccessLevel FROM users WHERE Email = ? AND Passkey = ?", (email, password))
+        user = cursor.fetchone()
+        conn.close()
+       
+        if user:
+            user_id = user['UserID']
+            name = user['Name']
+            access_level = user['AccessLevel']
+            role_names = {1: 'Student', 2: 'Teacher', 3: 'Organisation'}
+            print(f"User logged in: {name} ({email}) - Role: {role_names.get(access_level, 'Unknown')} - UserID: {user_id}")
+           
+            return jsonify({
+                'success': True,
+                'message': f'Welcome back, {name}!',
+                'userId': user_id,
+                'accessLevel': access_level,
+                'name': name
+            })
+        else:
+            return jsonify({'success': False, 'message': 'Invalid email or password'})
+   
+    except sqlite3.Error as e:
+        print(f"Database error: {e}")
+        return jsonify({'success': False, 'message': f'Database error: {str(e)}'})
+   
+    except Exception as e:
+        print(f"Error: {e}")
+        return jsonify({'success': False, 'message': f'Error: {str(e)}'})
 
 
 # -------------------------------------------------------------
