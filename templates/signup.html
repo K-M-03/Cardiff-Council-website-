@@ -1,18 +1,24 @@
 <!DOCTYPE html>
 <html lang = "en">
     <head>
+        <!-- Meta tages make sures proper character encoding and makes layout responsive on all devices -->
         <meta charset = "UTF-8">
         <meta name = "viewport" content = "width=device-width, initial-scale=1.0">
+        <!-- Added bootstrap -->
         <link href = "https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css" rel = "stylesheet">
         <link href = "{{url_for('static', filename='signupStyle.css') }}" rel = "stylesheet">
     </head>
     <body>
-        <!-- Added navbar link through jinja -->
+        <!-- Added navbar link through jinja for consistency and reusability -->
         {% include "navbar.html" %}
         <div class = "container">
             <h2> Create Account</h2>
+            <!-- form which collects essential user details depending on selected role.
+                Validation is handled by both HTML attributes + JS -->
             <form>
                 <div class="roleSelection">
+                    <!-- Created a dropdown to select role -->
+                     <!-- reference used: https://www.w3schools.com/howto/howto_js_dropdown.asp -->
                     <label>I am a:</label>
                     <select id="userRole" required>
                         <option value="">Select your role</option>
@@ -32,6 +38,7 @@
                     </div>
                     <div>
                         <label>Password</label>
+                        <!-- Minimum length required for basic security -->
                         <input type = "password" id = "password" placeholder = "Create a password" required minlength = "6"/>
                     </div>
                     <div>
@@ -39,7 +46,9 @@
                         <input type="number" id = "phone" placeholder = "Enter your phone number">
                     </div>
                 </div>
+                <!-- Creating a submit button -->
                 <button type = "submit">Sign Up</button>
+                <!-- Routes link to login page through flask url() -->
                 <div class = "loginLink">
                     Already have an account? <a href = "{{url_for('login')}}">Login</a>
                 </div>
