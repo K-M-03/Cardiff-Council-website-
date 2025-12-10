@@ -4,6 +4,8 @@
     box-sizing: border-box;
 }
 
+/* Creates a centered layout using flexbox so the login form 
+   stays vertically and horizontally centered on all screen sizes. */
 body {
     background: white;
     min-height: 100vh;
@@ -22,6 +24,7 @@ body {
     width: 100%;
 }
 
+/* Styled for readability and visual hierarchy */
 h2 {
     text-align: center;
     color: white;
@@ -36,11 +39,13 @@ h2 {
     margin-bottom: 20px;
 }
 
+/* Ensures each label-input pair is structured vertically */
 .inputGroup div {
     display: flex;
     flex-direction: column;
 }
 
+/* Makes labels readable on the dark gradient background. */
 label {
     color: white;
     font-weight: 500;
@@ -48,6 +53,7 @@ label {
     font-size: 14px;
 }
 
+/* Focuses on animations */
 input[type="email"],
 input[type="password"] {
     padding: 12px 15px;

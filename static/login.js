@@ -43,8 +43,8 @@ document.querySelector('form').addEventListener('submit', async function(e) {
             alert(result.message);
             console.log("User ID:", result.userId);
             console.log("Access Level:", result.accessLevel);
-            // Redirect to dashboard or home page after successful login
-            // window.location.href = '/dashboard';
+            // Redirect to home page after successful login
+            // window.location.href = '/home';
         } else {
             alert(result.message);
         }
