@@ -8,6 +8,8 @@
         <link href="{{url_for('static', filename='loginStyle.css') }}" rel="stylesheet">
     </head>
     <body>
+        <!-- Added navbar link through jinja for consistency and reusability -->
+        {% include "navbar.html" %}
         <div class="container">
             <h2>Login</h2>
             <form>
