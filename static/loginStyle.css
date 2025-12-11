@@ -10,6 +10,12 @@ body {
     background: white;
     min-height: 100vh;
     display: flex;
+    flex-direction: column; /* stack navbar on top, form below */
+}
+
+.login-wrapper {
+    flex: 1; /* take remaining space */
+    display: flex;
     align-items: center;
     justify-content: center;
     padding: 20px;
