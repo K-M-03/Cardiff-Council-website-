@@ -10,27 +10,29 @@
     <body>
         <!-- Added navbar link through jinja for consistency and reusability -->
         {% include "navbar.html" %}
-        <div class="container">
-            <h2>Login</h2>
-            <form>
-                <!-- Grouping input fields for cleaner structure and styling -->
-                <div class="inputGroup">
-                    <div>
-                        <label>Email</label>
-                        <input type="email" id="email" placeholder="Enter your email" required/>
+        <div class = "login-wrapper">
+            <div class="container">
+                <h2>Login</h2>
+                <form>
+                    <!-- Grouping input fields for cleaner structure and styling -->
+                    <div class="inputGroup">
+                        <div>
+                            <label>Email</label>
+                            <input type="email" id="email" placeholder="Enter your email" required/>
+                        </div>
+                        <div>
+                            <!-- minlength improves security by enforcing stronger passwords -->
+                            <label>Password</label>
+                            <input type="password" id="password" placeholder="Enter your password" required minlength="6"/>
+                        </div>
                     </div>
-                    <div>
-                        <!-- minlength improves security by enforcing stronger passwords -->
-                        <label>Password</label>
-                        <input type="password" id="password" placeholder="Enter your password" required minlength="6"/>
+                    <button type="submit">Login</button>
+                    <!-- Uses Flask url_for to ensure correct routing -->
+                    <div class="signupLink">
+                        Don't have an account? <a href="{{url_for('signup')}}">Sign Up</a>
                     </div>
-                </div>
-                <button type="submit">Login</button>
-                <!-- Uses Flask url_for to ensure correct routing -->
-                <div class="signupLink">
-                    Don't have an account? <a href="{{url_for('signup')}}">Sign Up</a>
-                </div>
-            </form>
+                </form>
+            </div>
         </div>
         <!-- Loaded at end of file so DOM elements are fully available -->
         <script src="{{url_for('static', filename='login.js') }}"></script>
